@@ -3162,8 +3162,8 @@ body .iso.flat .vac .vc-b{stroke:none}
 body .iso.flat .vac-g .vc-b{fill:#CBDBBE}
 body .iso.flat .vac-o .vc-b{fill:#F6C7A9}
 body .iso.flat .vac .vc-p{opacity:.42}
-body .iso.flat .vac .vc-r{fill:none;stroke:var(--fk-phthalo);stroke-width:1.5}
-body .iso.flat .vac-t{font:700 8.5px var(--f-body);fill:var(--fk-phthalo);text-anchor:middle;dominant-baseline:central;pointer-events:none}
+body .iso.flat .vac .vc-r{display:none}   /* v1.68 (клиент): без тёмной обводки — не привлекать внимание */
+body .iso.flat .vac-t{font:600 8.5px var(--f-body);fill:rgba(20,48,32,.62);text-anchor:middle;dominant-baseline:central;pointer-events:none}
 body .iso.flat .fc .tl-c{font-weight:600;font-size:9.5px}
 body .iso.flat .vac{transition:opacity .4s var(--ease)}
 body .iso.flat.has-on .vac{opacity:.42}
@@ -3209,6 +3209,17 @@ body .iso.flat .lmk{cursor:pointer}
 body .iso.flat .lmk:focus-visible{outline:none}
 body .iso.flat .lmk:focus-visible image{filter:none;opacity:1}
 @media (max-width:760px){ .nb-lg{width:56px;height:56px;left:12px;top:12px;padding:6px} }
+/* v1.68: рамка рилса — часть самого рилса (маска + SVG в плитке), а не отдельный слой в центре */
+body #was .rb-halo,body #was .rb-phone svg.fk-fr{display:none}
+body #was .rb-m{-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;clip-path:none!important;-webkit-clip-path:none!important}
+body #was .rb-m video{clip-path:none!important;-webkit-clip-path:none!important}
+body #was .rb-t{position:relative}
+body #was .rb-fx{position:absolute;left:50%;top:50%;z-index:0;transform:translate(-50%,-50%);pointer-events:none;opacity:0;line-height:0}
+body #was .rb-fx svg{display:block;overflow:visible}
+body #was .rb-fx .h{fill:#F8EDD9}
+body #was .rb-fx .o{fill:none;stroke:var(--fk-grass);stroke-width:3.5;stroke-linejoin:round}
+body #was .rb-t .rb-m{z-index:1}
+.m-one.nb.no-ph .nb-lg img[src*='neofun']{height:48px}
 /* заголовки слайдов поспокойнее (Артур: «жёстко встал») */
 .st h1,.st h2{font-size:clamp(30px,2.8vw,42px)}
 
@@ -3576,7 +3587,7 @@ body .iso.flat .lmk:focus-visible image{filter:none;opacity:1}
         <p class="ft-h">Сотрудничество</p>
         <p class="ft-ct"><span>Аренда</span><a href="mailto:galina.emelyanova@nikoliers.ru">galina.emelyanova@nikoliers.ru</a><a href="tel:+79117229503">+7 911 722-95-03</a></p>
         <p class="ft-ct"><span>Реклама</span><a href="mailto:natalia.aksenova@nikoliers.ru">natalia.aksenova@nikoliers.ru</a></p>
-        <p class="ft-ct"><span>Мероприятия</span><span class="wait-txt">[ждём контакт]</span></p>
+        <p class="ft-ct"><span>Мероприятия</span><a href="mailto:anastasia.ladchenko@nikoliers.ru">anastasia.ladchenko@nikoliers.ru</a></p>
         <a class="ft-dl" href="#" data-wait="презентация площадки"><svg class="ico" aria-hidden="true"><use href="#i-dl"/></svg>Скачать презентацию <small>PDF</small></a>
       </div>
     </div>
@@ -3780,7 +3791,8 @@ var REST = [
     pv:'img/rest/tony/pv.webp', lg:'img/logos/podnos/tony.png', lgm:'img/logos/map/tony.png', gal:[['img/rest/tony/1.webp','Кофе с собой']],   /* v1.62: меню на сайте нет — без кнопки меню */
     t:['Завтрак'], soc:''},
   {n:18, name:'EyePhoto', g:'Развлечения', cui:'Фото радужки глаза', take:'снимок радужки на память', about:'Фотография радужки глаза — необычный подарок или сувенир', t:[], soc:'', nomenu:true, nb:'eye', lg:'img/logos/map/eyephoto.svg', lgm:'img/logos/map/eyephoto.svg'},
-  {n:19, name:'Бильярд «Пропул»', g:'Развлечения', cui:'Бильярд, второй уровень', take:'', about:'Бильярдные столы на втором уровне фудхолла', t:[], soc:'', nomenu:true, nb:'pro', lg:'img/logos/map/propool.svg', lgm:'img/logos/map/propool.svg'},
+  {n:19, name:'Бильярд «Пропул»', g:'Развлечения', cui:'Бильярд · 2-й уровень (антресоль)', take:'', about:'Бильярдные столы на втором уровне фудхолла', t:[], soc:'', nomenu:true, nb:'pro', lg:'img/logos/map/propool.svg', lgm:'img/logos/map/propool.svg'},
+  {n:21, name:'NeoFun', g:'Развлечения', cui:'Автоматы-хватайки', take:'', about:'Автоматы-хватайки с игрушками и призами', t:[], soc:'', nomenu:true, nb:'neo', lg:'img/logos/map/neofun.png', lgm:'img/logos/map/neofun.png'},   /* v1.68: новый арендатор (клиент, 2 декабря); логотип перерисован с маленькой картинки — попросить вектор */
   {n:20, name:'Фотобудка Memopix', g:'Развлечения', cui:'Фотобудка', take:'', about:'Моментальные снимки на память — у окна в зале фудхолла', t:[], soc:'', nomenu:true, nb:'memo', lg:'img/logos/map/memopix.png', lgm:'img/logos/map/memopix.png'},   /* v1.64: логотип от Артура */
   {n:0,  name:'Кинотеатр «Мираж ПИК»', g:'Развлечения', cui:'Кино на этом же этаже', take:'', about:'Кинотеатр рядом с фудхоллом: удобно поужинать до или после сеанса', t:[], soc:'', nomenu:true, link:'https://www.mirage.ru/', map:'mir'},
   {n:0,  name:'Colizeum', g:'Развлечения', cui:'Киберарена', take:'', about:'Компьютерный клуб и киберспортивная арена в ТРК «ПИК»', t:[], soc:'', nomenu:true, map:'col'}
@@ -4225,18 +4237,19 @@ renderFoodFilter(); renderFood();
 
 /* ---------- ЗАЧЕМ ПРИХОДИТЬ ---------- */
 var SCEN=[
-  {t:'С друзьями', d:'Большие столы, настолки, аэрохоккей и настольный футбол', nb:['col','pro','memo','eye'], ph:'Фото: компания за большим столом', img:'img/hall/friends.webp', fr:'book', pc:'#32703A', dark:1, op:'50% 0%'},
-  {t:'С детьми', d:'Детская комната, детские стульчики, мастер-классы, оладьи\u00a0и\u00a0бабл-ти', nb:['mir','fut','eye'], ph:'Фото: ребёнок на детском стульчике за столом', img:'img/hall/kid.webp', fr:'book', pc:'#F8B66A', op:'50% 20%'},
+  {t:'С друзьями', d:'Большие столы, настолки, аэрохоккей и настольный футбол', nb:['col','pro','neo','memo','eye'], ph:'Фото: компания за большим столом', img:'img/hall/friends.webp', fr:'book', pc:'#32703A', dark:1, op:'50% 0%'},
+  {t:'С детьми', d:'Детская комната, детские стульчики, мастер-классы, оладьи\u00a0и\u00a0бабл-ти', nb:['mir','neo','fut','eye'], ph:'Фото: ребёнок на детском стульчике за столом', img:'img/hall/kid.webp', fr:'book', pc:'#F8B66A', op:'50% 20%'},
   {t:'Поработать или поучиться', d:'Кресла у окна, высокие столы, розетки и бесплатный Wi-Fi', nb:['ofx'], ph:'Фото: ноутбук и кофе у окна', img:'img/hall/43.webp', fr:'book', pc:'#F8EDD9'},
   {t:'На свидание', d:'Столики с видом на Исаакиевский собор, кино, фиджитал арт-пространство и\u00a0фотобудка', nb:['mir','fut','memo','eye'], ph:'Фото: пара за столиком у окна, закат', img:'img/hall/44.webp', fr:'book', pc:'#143020', dark:1}
 ];
 /* соседи по ТРК: только упоминаем в сценариях, отдельным списком не подсвечиваем (Мария, 20 октября) */
 var NB={
-  mir:{n:'Кинотеатр «Мираж ПИК»', s:'Кино', d:'Кинотеатр рядом с ФУДКУЛЬТУРОЙ: удобно поужинать до или после сеанса', link:'https://www.mirage.ru/', img:'img/hall/06.webp', lg:'img/logos/lmk/mirage.svg'},
+  mir:{n:'Кинотеатр «Мираж ПИК»', s:'Кино', d:'Кинотеатр рядом с ФУДКУЛЬТУРОЙ: удобно поужинать до или после сеанса', link:'https://www.mirage.ru/', img:'img/hall/06.webp', lg:'img/logos/lmk/mirage-pik.png'},
   fut:{n:'Futurione', s:'Арт-пространство', d:'Фиджитал арт-пространство этажом выше: залы с видео- и световыми инсталляциями и терраса с видом на город', link:'', img:'img/nb/fut.webp'},
   ofx:{n:'Ofix', s:'Коворкинг', d:'Коворкинг и сервисный офис в ТРК «ПИК» — если нужен тихий кабинет или переговорная', link:'', img:'img/nb/ofx.webp'},
   col:{n:'Colizeum', s:'Компьютерный клуб', d:'Компьютерный клуб и киберарена в ТРК «ПИК» — продолжить вечер с друзьями', link:'', lg:'img/logos/lmk/colizeum.png'},
-  pro:{n:'Бильярд «Пропул»', s:'Бильярд', d:'Бильярдные столы на втором уровне фудхолла', link:'', map:'19', img:'img/nb/pro.webp', lg:'img/logos/map/propool.svg'},
+  neo:{n:'NeoFun', s:'Автоматы-хватайки', d:'Автоматы-хватайки с игрушками и призами — попробуйте вытащить свой. В зале фудхолла, рядом с детской комнатой', link:'', map:'21', lg:'img/logos/map/neofun-wide.png'},
+  pro:{n:'Бильярд «Пропул»', s:'Бильярд · 2-й уровень (антресоль)', d:'Бильярдные столы на втором уровне фудхолла — на антресоли', link:'', map:'19', img:'img/nb/pro.webp', lg:'img/logos/map/propool.svg'},
   memo:{n:'Фотобудка Memopix', s:'Фотобудка', d:'Фотобудка в зале фудхолла, у окна: моментальные снимки на память', link:'', map:'20', img:'img/nb/memo.webp', lg:'img/logos/map/memopix.png'},
   eye:{n:'EyePhoto', s:'Фото радужки глаза', d:'Фотография радужки глаза в фудхолле — необычный подарок или сувенир', link:'', map:'18', img:'img/nb/eye.webp', lg:'img/logos/map/eyephoto.svg'}
 };
@@ -4302,16 +4315,18 @@ function isoPts(a){ return a.map(function(p){ return p[0].toFixed(1)+','+p[1].to
 var CN={
   1:[296,242,408,296], 18:[412,242,466,296],
   3:[354,300,408,354], 4:[412,300,466,354],
-  5:[296,358,408,394], 6:[296,398,408,452],
+  5:[296,372,408,408], 6:[296,412,408,466],
   12:[546,190,600,244], 13:[604,190,658,244], 14:[662,190,716,244], 15:[720,190,774,244],
   9:[562,352,616,406], 10:[620,352,703,406], 11:[707,352,790,406], 8:[562,410,616,464],
-  7:[478,458,532,512], 16:[840,488,894,542], 17:[840,80,894,134], 19:[206,272,292,354], 20:[840,265,894,319]};
+  7:[478,458,532,512], 16:[840,488,894,542], 17:[840,80,894,134], 19:[128,276,200,354], 20:[840,265,894,319], 21:[204,242,252,354]};
+/* v1.68 (клиент, 2 декабря, макет со скрина): блок DBT — ББ&Бургерс — «Скоро открытие» опущен вровень с верхом Colizeum (виден проход);
+   новый арендатор NeoFun — узкая плитка между бильярдом и детской; бильярд левее; детская комната меньше; «Скоро открытие» слева от Chang шире */
 /* v1.59 (правки клиента 24 ноября, скрин с пометками): свободные помещения — плашки с паттерном и подписью «Скоро открытие»;
    место «7 специй» (слева от Chang) освободилось; узкая плашка под ББ&Бургерс стала выше, чтобы влезла подпись;
    большая пустая плашка справа от Bổ поделена на две (зелёная и оранжевая, как на их примере) */
 var VAC=[
-  {k:'v2',  b:[296,300,350,354], c:'g'},
-  {k:'v5',  b:[296,456,408,490], c:'o'},
+  {k:'v2',  b:[256,300,350,354], c:'g'},
+  {k:'v5',  b:[296,470,408,504], c:'o'},
   {k:'v3a', b:[620,410,703,464], c:'g'},
   {k:'v3b', b:[707,410,790,464], c:'o'}
 ];
@@ -4321,8 +4336,8 @@ var ISO_BLK=[
   {k:'mir', b:[10,80,738,160], h:26, c:'lm'}, /* v1.05 (Артур): кинотеатр — узкой полосой, «много места занимает» */
   {k:'col', b:[-20,372,272,570], h:12, c:'lm'},
   {k:'wc',  b:[-20,180,50,272], h:16, c:'svc', t:'Туалеты', ic:'wc', pg:'wc', sz:28},
-  {k:'mc',  b:[54,180,124,232], h:9, c:'svc', t:'Комната матери и ребёнка', ic:'mc', pg:'mc', sz:26},
-  {k:'es1', b:[54,236,124,280], h:9, c:'svc', t:'Эскалатор', ic:'es', pg:'es', sz:26},
+  /* v1.68 (клиент): комнату матери и ребёнка убрали — ещё не доступна для гостей */
+  {k:'es1', b:[54,180,124,272], h:9, c:'svc', t:'Эскалатор', ic:'es', pg:'es', sz:28},
   {k:'el1', b:[484,226,524,262], h:9, c:'svc', t:'Лифт', ic:'el', pg:'lift', sz:22},
   {k:'el2', b:[731,284,763,316], h:9, c:'svc', t:'Лифт', ic:'el', pg:'lift', sz:22},
   {k:'es2', b:[840,190,894,244], h:9, c:'svc', t:'Эскалатор', ic:'es', pg:'es', sz:26}
@@ -4332,12 +4347,14 @@ var ISO_ZN=[
   {k:'z-stage', b:[614,261,722,335], t:'Сцена'},
   {k:'z-win',   b:[300,546,894,570],  t:'Места с видом на Исаакиевский собор'},
   {k:'z-win2',  b:[898,80,920,570],   t:'Места у окна', v:true},
-  {k:'z-kroom', b:[206,180,292,268],  t:'Детская|комната', pg:'kids'}
+  {k:'z-kroom', b:[256,242,292,296],  t:'Детская комната', pg:'kids', sm:1}
 ];
 /* короткие названия на схеме (полные — в списке справа и в окне ресторана) */
-var SN={1:'Koreana',3:'Chang',4:'Пури Гули',5:'Double Bubble Tea',6:'ББ&Бургерс',7:'PIMS',8:'Bổ',9:'Ikigai',10:'Лепить',11:'Маргаретти',12:'Humbl',13:'Олашка',14:'Годзи',15:'The Choco',16:'ONTAP',17:'Эспрессо Тони',18:'EyePhoto',19:'Бильярд',20:'Memopix'};
+var SN={1:'Koreana',3:'Chang',4:'Пури Гули',5:'Double Bubble Tea',6:'ББ&Бургерс',7:'PIMS',8:'Bổ',9:'Ikigai',10:'Лепить',11:'Маргаретти',12:'Humbl',13:'Олашка',14:'Годзи',15:'The Choco',16:'ONTAP',17:'Эспрессо Тони',18:'EyePhoto',19:'Бильярд',20:'Memopix',21:'NeoFun'};
 /* v1.59: вторая строка у плиток без логотипа (развлечения) */
 var SUB={18:'фото радужки',19:'2-й уровень',20:'фотобудка'};
+/* v1.68 (клиент): у бильярда в плитке под логотипом — где он */
+var SUBL={19:['2-й уровень','(антресоль)']};
 /* значки служб: туалет, лифт, эскалатор — простые знаки в кружке */
 function isoIcon(p,ic,k,t){
   var x=p[0], y=p[1], g='';
@@ -4398,7 +4415,7 @@ function flatText(cx,cy,lines,cls,k,fs,bw,bh){
 /* v1.03 (Артур, 11 ноября): схема в фирменном стиле. В корнерах — только логотипы (текст «скакал»), название — плашкой при наведении
    и в списке под схемой; пол кремовый, стены фтало, сцена и зоны тёплой заливкой, места у окон — светло-зелёные;
    Мираж и Colizeum — песочные ориентиры (логотипы — когда пришлют: LMK_LG); в центре — круглый атриум с лифтом (как в Яндекс Картах) */
-var LMK_LG={mir:{src:'img/logos/lmk/mirage.svg',w:118,h:30}, col:{src:'img/logos/lmk/colizeum.png',w:150,h:24}};
+var LMK_LG={mir:{src:'img/logos/lmk/mirage-pik.png',w:118,h:50}, col:{src:'img/logos/lmk/colizeum.png',w:150,h:24}};
 /* логотип для схемы и списка: обрезанные поля (img/logos/map), чтобы логотип занимал плитку целиком */
 function lgMap(r){ if(r.lgm) return r.lgm; var m=/\/([^\/]+)\.[a-z]+$/.exec(r.lg||''); return m?'img/logos/map/'+m[1]+'.png':r.lg; }
 function flatLabel(b,name){
@@ -4418,6 +4435,7 @@ function flatSVG(opts){
   ISO_ZN.forEach(function(z){ var b=z.b, cx=(b[0]+b[2])/2, cy=(b[1]+b[3])/2, w=b[2]-b[0], h=b[3]-b[1];
     o+='<rect class="zn '+z.k+'" data-k="'+z.k+'" x="'+b[0]+'" y="'+b[1]+'" width="'+w+'" height="'+h+'"/>';
     var zl=z.t.split('|');
+    if(z.pg && z.sm){ o+=pgTile(cx,cy,24,z.pg,z.k,z.t); return; }
     if(z.pg){ o+=pgTile(cx,b[1]+30,28,z.pg,z.k,''); o+=flatText(cx,b[3]-17,zl,'zn-t '+z.k,z.k,10); return; }
     o+= z.v ? flatText(cx,cy,zl,'zn-t '+z.k,z.k,10).replace('<text ','<text transform="rotate(90 '+cx+' '+cy+')" ') : flatText(cx,cy,zl,'zn-t '+z.k,z.k,10); });
   ISO_BLK.forEach(function(x){ var b=x.b;
@@ -4444,7 +4462,11 @@ function flatSVG(opts){
     /* v1.06 (Артур: логотипы сами по себе не читаются): в плитке логотип сверху и название под ним — одна строка, один размер, одно место.
        v1.59: у плиток без логотипа (новые корнеры, развлечения — логотипы пришлют) — название по центру, у развлечений вторая строка */
     var on=n===hl?' on':'', pd=6, lh=Math.min(hh-26,26), lw=Math.min(w-2*pd,w>70?84:42), ly=b[1]+pd+(hh-26-lh)/2, nm=SN[n]||r.name, txt;
-    if(r.lg && hh<44 && w>=100){ var lh2=hh-16, lw2=Math.round(lh2*1.76), gx=b[0]+12, nl=nm.split(' '), l2=nl.length>2?[nl[0],nl.slice(1).join(' ')]:[nm];
+    if(r.lg && SUBL[n]){ var sl=SUBL[n], lw3=w-14, lh3=Math.round(lw3/4.5), y0=b[1]+9;
+      txt='<image class="tl-lg" href="'+lgMap(r)+'" x="'+(b[0]+7)+'" y="'+y0+'" width="'+lw3+'" height="'+lh3+'" preserveAspectRatio="xMidYMid meet"/>'+
+        sl.map(function(t,i){ return '<text class="tl-s" x="'+cx+'" y="'+(y0+lh3+11+i*9)+'">'+esc(t)+'</text>'; }).join('')+
+        '<text class="tl-t" data-tw="'+(w-8)+'" x="'+cx+'" y="'+(b[3]-10)+'">'+esc(nm)+'</text>'; }
+    else if(r.lg && hh<44 && w>=100){ var lh2=hh-16, lw2=Math.round(lh2*1.76), gx=b[0]+12, nl=nm.split(' '), l2=nl.length>2?[nl[0],nl.slice(1).join(' ')]:[nm];
       txt='<image class="tl-lg" href="'+lgMap(r)+'" x="'+gx+'" y="'+(b[1]+8)+'" width="'+lw2+'" height="'+lh2+'" preserveAspectRatio="xMidYMid meet"/>'+
       flatText(gx+lw2+9,(b[1]+b[3])/2,l2,'tl-t tl-l','',8.8).replace('<text ','<text data-tw="'+(b[2]-gx-lw2-18)+'" '); }   /* v1.60: низкая широкая плитка (DBT) — логотип слева, название справа */
     else if(r.lg) txt='<image class="tl-lg" href="'+lgMap(r)+'" x="'+((b[0]+b[2]-lw)/2)+'" y="'+ly+'" width="'+lw+'" height="'+lh+'" preserveAspectRatio="xMidYMid meet"/>'+
@@ -4843,7 +4865,8 @@ var FORMS={
   rent:['Откройте корнер в ФУДКУЛЬТУРЕ','Оставьте заявку — расскажем о свободных корнерах и условиях аренды',[['name','Имя'],['phone','Телефон','tel'],['email','E-mail','email'],['org','Название компании'],['area','Площадь корнера'],['theme','Кухня или направление'],['msg','Комментарий','area']],'Отправить заявку'],
   ads:['Расскажите о бренде нашим гостям','Напишите, что хотите разместить — пришлём форматы и условия',[['name','Имя'],['phone','Телефон','tel'],['email','E-mail','email'],['msg','Что хотите разместить','area']],'Отправить']
 };
-var MAIL={org:'[ждём контакт по мероприятиям]',rent:'galina.emelyanova@nikoliers.ru · +7 911 722-95-03',ads:'natalia.aksenova@nikoliers.ru'};
+/* куда уходят заявки форм (на сборке в Тильде); v1.68 — контакт по мероприятиям от клиента, 2 декабря */
+var MAIL={org:'anastasia.ladchenko@nikoliers.ru',rent:'galina.emelyanova@nikoliers.ru · +7 911 722-95-03',ads:'natalia.aksenova@nikoliers.ru'};
 function openForm(k){
   var f=FORMS[k], fl=f[2], half=fl.slice(0,-1), last=fl[fl.length-1];
   var inner='<form class="m-form" data-form="'+k+'" novalidate><div class="two-f">'+half.map(function(x){var id=k+'-'+x[0];return '<div class="field"><label for="'+id+'">'+x[1]+'</label><input id="'+id+'"'+(x[2]?' type="'+x[2]+'"':'')+'></div>';}).join('')+'</div>'+
@@ -4995,12 +5018,15 @@ renderTopEv();
   var tiles=[].slice.call(track.children);
   /* телефон (плоский, в их стиле: чёрный корпус, кнопки тан, искорки-плюсы) и стикер */
   var ph=document.createElement('div'); ph.className='rb-phone';
-  ph.innerHTML='<svg class="fk-fr" data-fr="book" data-line="#143020" data-in="14" data-g="8" data-lw="3.5" aria-hidden="true"></svg><button type="button" class="rb-pa l" data-rb="-1" aria-label="Предыдущий рилс"><svg class="ico" aria-hidden="true"><use href="#i-chev-l"/></svg></button><button type="button" class="rb-pa r" data-rb="1" aria-label="Следующий рилс"><svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg></button>'+
+  ph.innerHTML='<button type="button" class="rb-pa l" data-rb="-1" aria-label="Предыдущий рилс"><svg class="ico" aria-hidden="true"><use href="#i-chev-l"/></svg></button><button type="button" class="rb-pa r" data-rb="1" aria-label="Следующий рилс"><svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg></button>'+
     '<svg class="rb-spk s1" viewBox="0 0 20 20"><path d="M9 0h2v20H9zM0 9h20v2H0z"/></svg><svg class="rb-spk s2" viewBox="0 0 20 20"><path d="M9 0h2v20H9zM0 9h20v2H0z"/></svg><svg class="rb-spk s3" viewBox="0 0 20 20"><path d="M10 0c.6 5.6 4.4 9.4 10 10-5.6.6-9.4 4.4-10 10-.6-5.6-4.4-9.4-10-10 5.6-.6 9.4-4.4 10-10z"/></svg>';
   view.appendChild(ph); fkFrames(ph);
   /* v0.81: плитки их орнамента вокруг телефона — арка, цветок, звезда в круге, снежинка (вырезаны из pattern-tan.svg маской) */
   /* v0.86: под фигурой — чистый кремовый ореол, чтобы паттерн фона не просвечивал между роликом и контуром */
-  var scr=document.createElement('div'); scr.className='rb-halo'; scr.setAttribute('aria-hidden','true'); scr.innerHTML='<svg class="fk-fr" data-fr="book" data-fill="#F8EDD9" data-in="14" data-fe="16"></svg>'; view.insertBefore(scr, view.firstChild); fkFrames(scr);
+  /* v1.68 (клиент: «у рилсов съезжает рамка»; Safari не обрезал видео по clip-path): контур, кремовый ореол и вырез «книги» — внутри каждого рилса.
+     Видео режется маской (-webkit-mask, её Safari применяет и к видео), контур и ореол — SVG в той же плитке: съехать относительно ролика им не с чем. */
+  tiles.forEach(function(t){ var fx=document.createElement('span'); fx.className='rb-fx'; fx.setAttribute('aria-hidden','true');
+    fx.innerHTML='<svg xmlns="http://www.w3.org/2000/svg"><path class="h"/><path class="o"/></svg>'; t.insertBefore(fx,t.firstChild); t._fx=fx; t._fs=fx.firstChild; });
   var stk=document.createElement('div'); stk.className='rb-stk'; stk.setAttribute('aria-live','polite'); view.appendChild(stk);
   var setW=0, step=0, tW=0, L=[], pos=0, posT=0, vis=false, raf=0, hover=false, hold=0, nextAt=0, curI=-1, stkN=0;
   /* v0.85 (Артур): видео — внутри фигуры «книга» (обрезано по ней), снаружи — фон блока; у соседей прямоугольник, к центру форма проявляется */
@@ -5009,7 +5035,22 @@ renderTopEv();
     for(x=0;x<=W+.01;x+=st){ dx=Math.min(x,W-x); P.push(x.toFixed(1)+' '+((R-Math.sqrt(R*R-dx*dx))*q).toFixed(1)); }
     for(x=W;x>=-.01;x-=st){ dx=Math.min(x,W-x); P.push(x.toFixed(1)+' '+(H-(H-(R+T-Math.sqrt(R*R-dx*dx)))*q).toFixed(1)); }
     return 'path("M'+P.join('L')+'Z")'; }
-  function measure(){ mW=tiles[0]._m.offsetWidth; mH=tiles[0]._m.offsetHeight; tiles.forEach(function(t){ t._c=-1; }); L=tiles.map(function(t){ return t.offsetLeft; }); tW=tiles[0].offsetWidth; step=L[1]-L[0]; setW=L[N]-L[0]; }
+  function bookPath(W,H,q,g){ var R=.68*W, d=R-Math.sqrt(R*R-W*W/4), Ro=R+g, Ri=R-g, P=[], x, dx, st=Math.max(2,W/90);
+    for(x=-g;x<=W+g+.01;x+=st){ dx=Math.min(x,W-x); P.push(x.toFixed(1)+' '+(q*(R-Math.sqrt(Ro*Ro-dx*dx))-(1-q)*g).toFixed(1)); }
+    x=W+g; dx=-g; P.push(x.toFixed(1)+' '+(q*(R-Math.sqrt(Ro*Ro-dx*dx))-(1-q)*g).toFixed(1));
+    for(x=W+g;x>=-g-.01;x-=st){ dx=Math.min(x,W-x); P.push(x.toFixed(1)+' '+((1-q)*(H+g)+q*(H-d+R-Math.sqrt(Ri*Ri-dx*dx))).toFixed(1)); }
+    x=-g; dx=-g; P.push(x.toFixed(1)+' '+((1-q)*(H+g)+q*(H-d+R-Math.sqrt(Ri*Ri-dx*dx))).toFixed(1));
+    return 'M'+P.join('L')+'Z'; }
+  var MK={};
+  function maskURL(q){ if(MK[q]) return MK[q];
+    return MK[q]='url("data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+mW+' '+mH+'" preserveAspectRatio="none"><path d="'+bookPath(mW,mH,q,0)+'"/></svg>')+'")'; }
+  function fxSet(t,q){
+    var cut=q>0?maskURL(q):'none'; t._m.style.webkitMaskImage=cut; t._m.style.maskImage=cut;
+    t._fx.style.opacity=q; t.style.zIndex=q>.5?2:1; if(q<=0) return;
+    var s=1+SC*q, W=mW*s, H=mH*s, M=26, sv=t._fs;
+    sv.setAttribute('viewBox',(-M)+' '+(-M)+' '+(W+2*M).toFixed(1)+' '+(H+2*M).toFixed(1)); sv.setAttribute('width',(W+2*M).toFixed(1)); sv.setAttribute('height',(H+2*M).toFixed(1));
+    sv.firstChild.setAttribute('d',bookPath(W,H,q,16)); sv.lastChild.setAttribute('d',bookPath(W,H,q,8)); }
+  function measure(){ mW=tiles[0]._m.offsetWidth; mH=tiles[0]._m.offsetHeight; MK={}; tiles.forEach(function(t){ t._c=-1; }); L=tiles.map(function(t){ return t.offsetLeft; }); tW=tiles[0].offsetWidth; step=L[1]-L[0]; setW=L[N]-L[0]; }
   function off(){ return L[0] + tW/2 - view.clientWidth/2; }
   function snap(p){ var o=off(); return Math.round((p-o)/step)*step+o; }
   function wrap(x){ return ((x%setW)+setW)%setW; }
@@ -5021,7 +5062,7 @@ renderTopEv();
     var x=wrap(pos), tx=-(x+setW), vc=view.clientWidth/2, best=-1, bk=0;
     track.style.transform='translate3d('+tx+'px,0,0)';
     for(var k=0;k<tiles.length;k++){ var c=tx+L[k]+tW/2, d=Math.abs(c-vc)/step, q=d<1?1-d:0;
-      if(q>0||tiles[k]._q){ tiles[k].style.setProperty('--k',q.toFixed(3)); var qq=Math.round(q*40)/40; if(qq!==tiles[k]._c){ tiles[k]._c=qq; var cp=qq>0?bookClip(mW,mH,qq):''; tiles[k]._m.style.clipPath=cp; tiles[k]._m.style.webkitClipPath=cp; if(tiles[k]._v){ tiles[k]._v.style.clipPath=cp; tiles[k]._v.style.webkitClipPath=cp; } } tiles[k]._q=q; }
+      if(q>0||tiles[k]._q){ tiles[k].style.setProperty('--k',q.toFixed(3)); var qq=Math.round(q*40)/40; if(qq!==tiles[k]._c){ tiles[k]._c=qq; fxSet(tiles[k],qq); } tiles[k]._q=q; }
       if(q>bk){ bk=q; best=k; } }
     var ci=best>-1 && bk>0.55 ? best%N : -1;
     if(ci!==curI){ curI=ci; sticker(ci); }
