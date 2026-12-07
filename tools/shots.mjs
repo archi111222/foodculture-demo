@@ -91,7 +91,9 @@ async function settle(p, ms = 1200) {
         if (hold) { if (a.playState !== 'paused' || a.currentTime !== 0) { a.pause(); a.currentTime = 0; } }
         else if (a.playState !== 'finished') { a.finish(); n++; }
       });
-      const sc = [...document.querySelectorAll('.af-blk.rows,.rb-track,.modal-box')].map(e => e.scrollTop + ':' + e.scrollLeft + ':' + e.style.transform).join(',');
+      let sc = '';
+      for (const e of document.body.querySelectorAll('*')) if (e.scrollTop || e.scrollLeft) sc += e.scrollTop + ':' + e.scrollLeft + ',';
+      sc += [...document.querySelectorAll('.rb-track,.sl .slide.on')].map(e => e.style.transform + e.className).join(',');
       return n + '|' + document.documentElement.className + '|' + document.body.className + '|' + scrollY + '|' + sc;
     });
     same = st === prev && st.startsWith('0|') ? same + 1 : 0;
@@ -145,6 +147,8 @@ async function newPage(browser, w, errs) {
       document.head.appendChild(st); mo.disconnect();
     });
     mo.observe(document, { childList: true, subtree: true });
+    // и на случай, если полоска всё же успела дойти до конца (под нагрузкой), — слайдер не узнает об этом
+    window.addEventListener('animationend', e => { if (e.target.matches && e.target.matches('.bars i')) e.stopImmediatePropagation(); }, true);
     // лента рилсов листается сама, пока над ней нет мыши, — «наводим» мышь
     document.addEventListener('DOMContentLoaded', () => { const v = document.getElementById('rb-view'); if (v) v.dispatchEvent(new MouseEvent('mouseenter')); });
   });

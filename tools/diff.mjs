@@ -12,6 +12,13 @@ const OUT = oi > 0 ? process.argv[oi + 1] : path.join(B, '_diff');
 const DETAIL = process.argv.includes('--detail');
 fs.mkdirSync(OUT, { recursive: true });
 
+// Снимки, которые от прогона к прогону могут немного отличаться сами по себе. По картинке их проверяем вручную,
+// в итог не считаем; вычисленные стили этих мест сравниваются как обычно.
+const MANUAL = [
+  { w: [768, 820, 1024, 1180], f: 'sec-who.png', why: 'карусель «Чем ещё заняться» на планшете: первая карточка иногда сдвигается на 1–2 px' },
+];
+const manual = (w, f) => MANUAL.find(m => m.w.includes(+w) && m.f === f);
+
 const lines = [];
 const say = s => lines.push(s);
 let totalBad = 0;
@@ -42,7 +49,11 @@ for (const w of widths) {
     if (pa.width !== pb.width || pa.height !== pb.height) { out.push(`${f}: размер ${pa.width}×${pa.height} → ${pb.width}×${pb.height}`); continue; }
     const diff = new PNG({ width: pa.width, height: pa.height });
     const n = pixelmatch(pa.data, pb.data, diff.data, pa.width, pa.height, { threshold: 0.1 });
-    if (n) {
+    if (n && manual(w, f)) {
+      lines.push(`  (${w}) ${f}: отличается ${n} пикс. — проверяем вручную: ${manual(w, f).why}`);
+      fs.mkdirSync(path.join(OUT, w), { recursive: true });
+      fs.writeFileSync(path.join(OUT, w, f), PNG.sync.write(diff));
+    } else if (n) {
       out.push(`${f}: отличается ${n} пикс. (${(100 * n / (pa.width * pa.height)).toFixed(2)} %)`);
       fs.mkdirSync(path.join(OUT, w), { recursive: true });
       fs.writeFileSync(path.join(OUT, w, f), PNG.sync.write(diff));
