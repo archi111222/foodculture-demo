@@ -5379,20 +5379,34 @@ typo(document.body);
   body .pt .pt-ct{flex:1}
 }
 
-/* Подвал: «Контакты» во всю ширину, но компактно — адрес и часы | телефон и соцсети | рука с бокалом справа;
-   ниже «Разделы» и «Сотрудничество» в две колонки; нижняя строка — документы, под ними копирайт слева и логотипы справа */
+/* Подвал (v1.69b, Артур: «выровнено криво, скачет»): «Контакты» во всю ширину — две колонки по содержимому с ровными строками:
+   строка 1 — адрес и телефон одним размером, первые строки на одной линии; строка 2 — часы и соцсети, часы по центру иконок; рука справа.
+   Ниже «Разделы» и «Сотрудничество» в две колонки; нижняя строка — документы, под ними копирайт слева и логотипы справа */
 @media (min-width:761px) and (max-width:1279px){
   body .ft .ft-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-  body .ft .ft-con{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"h h" "addr tel" "hrs soc";align-items:start;column-gap:32px;padding-right:clamp(170px,22vw,240px)}
-  body .ft .ft-con .ft-h{grid-area:h}
-  body .ft .ft-con .ft-addr{grid-area:addr;margin:0}
-  body .ft .ft-con .ft-hrs{grid-area:hrs;margin:10px 0 0}
-  body .ft .ft-con .ft-tel{grid-area:tel;margin:0!important;padding-top:4px}
-  body .ft .ft-con .ft-soc{grid-area:soc;margin:0;padding-top:16px}
+  body .ft .ft-con{grid-column:1/-1;display:grid;grid-template-columns:max-content max-content;grid-template-areas:"h h" "addr tel" "hrs soc";justify-content:start;align-items:start;column-gap:clamp(56px,8vw,112px);row-gap:0;padding-right:clamp(170px,22vw,240px)}
+  body .ft .ft-con .ft-h{grid-area:h;margin:0 0 16px!important}
+  body .ft .ft-con .ft-addr{grid-area:addr;margin:0;font-size:24px;line-height:1.2}
+  body .ft .ft-con .ft-tel{grid-area:tel;margin:0!important;padding:0;gap:4px}
+  body .ft .ft-con .ft-tel a{gap:0;font:500 24px/1.2 var(--f-head)}
+  body .ft .ft-con .ft-tel a .ico{display:none}
+  body .ft .ft-con .ft-tel span{padding-left:0;font-size:14px;line-height:1.3}
+  body .ft .ft-con .ft-hrs{grid-area:hrs;align-self:center;margin:20px 0 0;font-size:16px;line-height:1.3}
+  body .ft .ft-con .ft-soc{grid-area:soc;margin:20px 0 0;padding:0}
   body .ft .ft-bot{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"nav nav" "copy marks";align-items:center;gap:18px 24px}
   body .ft .ft-bot nav{grid-area:nav}
   body .ft .ft-bot .ft-copy{grid-area:copy}
   body .ft .ft-bot .ft-marks{grid-area:marks;margin-left:0}
+}
+/* Первый экран на планшете (v1.69b, Артур): без цифр «01 / 03» — мешали композиции; заголовок первого слайда опущен на линию полосок и стрелок */
+@media (min-width:761px) and (max-width:1279px){
+  .hero .sl-ctrl .sl-num{display:none}
+  .hero .sl-ctrl .bars i{width:24px}
+  body .slide:nth-child(1) .ttl{bottom:36px}
+}
+/* вертикально карточка «Как добраться» широкая — рука с бокалом снова видна (на компьютере 761–1200 её прятали — узкая колонка) */
+@media (min-width:761px) and (max-width:1023px){
+  body .hero .col .c-hand{display:block;height:112px;width:49px;right:36px}
 }
 </style>
 <script>
