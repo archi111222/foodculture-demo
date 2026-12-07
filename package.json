@@ -1,0 +1,16 @@
+{
+  "name": "foodculture-tools",
+  "private": true,
+  "type": "module",
+  "description": "Проверки сайта ФУДКУЛЬТУРЫ: эталонные скриншоты, вычисленные стили, сравнение",
+  "scripts": {
+    "serve": "node tools/server.mjs .",
+    "shots": "node tools/shots.mjs",
+    "diff": "node tools/diff.mjs"
+  },
+  "devDependencies": {
+    "pixelmatch": "^7.1.0",
+    "playwright": "1.65.2",
+    "pngjs": "^7.0.0"
+  }
+}
