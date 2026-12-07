@@ -110,8 +110,15 @@ document.dispatchEvent(new CustomEvent('fk:lib-ready'));
     }).join('')+
     '<div class="fd-menu-w'+(sp===c?' bar':'')+'" style="--sp:'+sp+'"><a class="fd-menu'+(sp===c?' bar':'')+'" href="#menu" data-pod-url="'+PODNOS+'"><span class="fd-menu-sq"><span class="fd-qsq" aria-hidden="true"><svg class="fd-qr"><use href="#fkfood-i-qr-l"/></svg></span><span class="fd-menu-t"><b>Всё меню <span class="nw">фудхолла<svg class="ico fd-chev" aria-hidden="true"><use href="#fkfood-i-chev"/></svg></span></b><small>Электронное меню — закажи по QR-коду</small></span></span></a>'+
     '<button type="button" class="fd-rl" data-rules>Правила<span class="rl-x"> фудхолла</span></button></div>';
-    FK.typo(grid);
+    FK.typo(grid); fitAll();
   }
+  // a name or a cuisine line that is a little too long gets slightly smaller instead of breaking into two lines
+  function lines(el){ var lh=parseFloat(getComputedStyle(el).lineHeight)||1; return Math.round(el.getBoundingClientRect().height/lh); }
+  function fit(el, min){ el.style.fontSize=''; if(lines(el)<2) return; var base=parseFloat(getComputedStyle(el).fontSize), f=base;
+    while(lines(el)>1 && f-.5>=base*min){ f-=.5; el.style.fontSize=f+'px'; }
+    if(lines(el)>1) el.style.fontSize=''; }
+  function fitAll(){ [].forEach.call(grid.querySelectorAll('.fd-n'), function(n){ fit(n,.84); }); [].forEach.call(grid.querySelectorAll('.fd-k'), function(k){ fit(k,.86); }); }
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ if(REST.length) fitAll(); });
   function emit(name, detail){ document.dispatchEvent(new CustomEvent(name,{detail:detail})); }
   root.addEventListener('click', function(e){
     var t;
@@ -122,7 +129,7 @@ document.dispatchEvent(new CustomEvent('fk:lib-ready'));
     if((t=e.target.closest('[data-map]'))){ e.preventDefault(); emit('fk:map',{n:t.getAttribute('data-map')}); return; }
     if((t=e.target.closest('[data-rest]'))){ emit('fk:open',{kind:'rest', id:t.getAttribute('data-rest')}); }
   });
-  addEventListener('resize', function(){ if(REST.length && cols()!==lastCols) render(); });
+  addEventListener('resize', function(){ if(!REST.length) return; if(cols()!==lastCols) render(); else { clearTimeout(fitAll.t); fitAll.t=setTimeout(fitAll, 120); } });
   // phone: the filter sticks under the header. Pinned state is computed from geometry (no 1px edge cases),
   // a filter tap keeps the filter where it is and puts the new list right under it.
   (function(){ var s=document.createElement('div'); s.className='fd-sent'; s.setAttribute('aria-hidden','true'); filt.parentNode.insertBefore(s,filt); })();
