@@ -3945,9 +3945,13 @@ function afNudge(){
   var m=document.getElementById('af-main'); if(m) io.observe(m);
 })();
 /* высота окна афиши: экран минус шапка сайта и шапка блока — заголовок, фильтры и список видны целиком */
+/* v1.69: на iPad при прокрутке панель Safari прячется/появляется и меняет высоту окна — окно афиши и баннер «скакали».
+   На тач-экранах высоту берём один раз для текущей ширины (меняется только при повороте) */
+var afVHs={w:0,h:0};
+function afVH(){ if(!matchMedia('(pointer:coarse)').matches) return innerHeight; if(innerWidth!==afVHs.w||!afVHs.h){ afVHs.w=innerWidth; afVHs.h=innerHeight; } return afVHs.h; }
 function afFit(){ var g=document.querySelector('#afisha .afg'), t=document.querySelector('#afisha .af-top'); if(!g||!t) return;
   var hh=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--head-h'))||64;
-  var h=Math.max(460, innerHeight-hh-(g.getBoundingClientRect().top-t.getBoundingClientRect().top)-24);
+  var h=Math.max(460, afVH()-hh-(g.getBoundingClientRect().top-t.getBoundingClientRect().top)-24);
   if(Math.abs((parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--afh'))||0)-h)>2) afPk=0;
   document.documentElement.style.setProperty('--afh',h+'px'); afPeek(); afFade(); }
 function afFade(){ var p=afMainEl&&afMainEl.querySelector('.af-blk.rows'); if(!p) return; p.classList.toggle('at-end', p.scrollTop+p.clientHeight>=p.scrollHeight-4); if(!afNudging) p.classList.toggle('scrolled', p.scrollTop>2); p.classList.toggle('noscroll', p.scrollHeight<=p.clientHeight+2);}
@@ -4274,7 +4278,7 @@ typo(scCards); fkFrames(scCards);
   function eq(){ var tx=cards.map(function(c){ return c.querySelector('.sc-tx'); }).filter(Boolean); tx.forEach(function(t){ t.style.minHeight=''; });
     /* v1.59: «Рядом» у карточек разной длины (1–3 строки кнопок) — выравниваем по самой высокой, чтобы картинки стояли на одном уровне */
     var nb=cards.map(function(c){ return c.querySelector('.sc-nb'); }).filter(Boolean), mn=0; nb.forEach(function(t){ t.style.minHeight=''; }); nb.forEach(function(t){ mn=Math.max(mn,t.offsetHeight); }); nb.forEach(function(t){ t.style.minHeight=mn+'px'; });
-    if(!matchMedia('(max-width:640px)').matches) return; var m=0; tx.forEach(function(t){ m=Math.max(m,t.offsetHeight); }); tx.forEach(function(t){ t.style.minHeight=m+'px'; }); }
+    if(!matchMedia('(max-width:1279px)').matches) return; var m=0; tx.forEach(function(t){ m=Math.max(m,t.offsetHeight); }); tx.forEach(function(t){ t.style.minHeight=m+'px'; }); }
   eq(); addEventListener('resize',function(){ eq(); cur(); }); addEventListener('load',function(){ eq(); cur(); }); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(eq);
 })();
 if('IntersectionObserver' in window) [].forEach.call(document.querySelectorAll('.sc-bg video, #vband video'),function(v){ new IntersectionObserver(function(es){ if(es[0].isIntersecting){ if(!v.src) v.src=v.dataset.src; var pr=v.play(); if(pr&&pr.catch) pr.catch(function(){}); } else v.pause(); },{threshold:.2}).observe(v); });
@@ -4402,7 +4406,7 @@ function isoSVG(opts){
 }
 var ISO_VB='0 0 1610 800';
 /* v1.07: схема «сверху», как у «Тверского»: те же координаты плана, без наклона — подписи помещаются прямо в корнеры */
-var FLAT_VB='-44 -34 1012 640', FLAT_VB_BIG='-36 64 1030 522', spView='flat', spLogo=true;
+var FLAT_VB='-44 -34 1012 640', FLAT_VB_BIG='-65 64 1030 522', spView='flat', spLogo=true;
 function fwrap(t,w,fs){ /* перенос в две строки, если не влезает */
   if(t.length*fs*.64<=w*.86 || t.indexOf(' ')<0) return [t];
   var i=t.lastIndexOf(' ',Math.ceil(t.length/2)); if(i<1) i=t.indexOf(' ');
@@ -5270,6 +5274,126 @@ typo(document.body);
 /* дизайн: плашка и переключатели прототипа скрыты */
 :root{--plate-h:0px}
 .plate:not(.vt-c),.evm-sw,.pv-cap{display:none!important}  /* v0.53: .vt-c.plate — это баннер главного события в афише, его не прячем */
+</style>
+<style id="tab">
+/* ===== v1.69 (Артур, 7 декабря) — ПЛАНШЕТ. Вертикальный: 761–1023, горизонтальный: 1024–1279. Телефон и компьютер не трогаем ===== */
+/* наложение ресторанов на первый экран — только на компьютере с мышью (на планшете «хуёво работает») */
+@media (max-width:1279px), (hover:none){
+  .stack > .hero{position:relative;top:0!important}
+  .stack > .hero + *{box-shadow:none}
+}
+/* первый экран, вертикально: слайдер во всю ширину, под ним «Рестораны» слева, «События» и «Как добраться» справа */
+@media (min-width:761px) and (max-width:1023px){
+  .hero{height:auto;min-height:0;max-height:none;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .hero .sl{grid-column:1/-1;height:calc((100vw - 24px) * .6)}
+  .hero .col{grid-column:1/-1;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto}
+  .hero .col .c-rest{grid-column:1;grid-row:1 / span 2}
+  .hero .col .c-ev{grid-column:2;grid-row:1}
+  .hero .col .c-info{grid-column:2;grid-row:2}
+}
+/* «Рестораны» и «Схема»: низ белой полосы — отступ больше радиуса уголков (плитка «Всё меню» и схема в них упирались) */
+@media (min-width:761px) and (max-width:1279px){
+  body.fdbg-band .sec.fd{padding-bottom:calc(var(--fr-r,48px) + 40px)}
+  body .sec.sp{padding-bottom:calc(var(--fr-r,48px) + 40px)}
+}
+/* на тач-экранах «Показать на схеме» под карточкой не нужна (она в окне ресторана) и «залипала» после касания */
+@media (hover:none){ #food .fd-lnk{display:none} }
+
+/* Афиша: заголовок по центру */
+@media (min-width:761px) and (max-width:1279px){
+  body #afisha .af-top{flex-direction:column;align-items:center;text-align:center}
+  body #afisha .af-top > div:first-child{text-align:center}
+}
+/* Афиша, вертикально: как на телефоне — заголовок → главное событие → фильтры прямо над списком → список.
+   Главное событие — горизонтальная карточка: картинка слева, текст справа */
+@media (min-width:761px) and (max-width:860px){
+  body .af{display:flex;flex-direction:column}
+  body .af .af-top,body .af .afg{display:contents}
+  body .af .af-top > div:first-child{order:1}
+  body .af #af-banw{order:2;margin:32px 0 28px;min-height:0}
+  body .af #af-filter{order:3;justify-content:center;margin:0 0 14px}
+  body .af .af-note{order:4}
+  body .af #af-main{order:5}
+  body .af .af-sw,body .af .af-float{order:6}
+  body.af-list .bnr.bnr-lect.bnr-key{aspect-ratio:auto;height:auto;min-height:0;max-height:none}
+  body .bnr-key .vt-c.lect{position:relative;inset:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);grid-template-rows:auto auto;grid-template-areas:"art k" "art b";align-items:center;column-gap:28px;padding:64px 72px}
+  body .bnr-key .vt-c.lect .ban-k{grid-area:k;align-self:end;justify-content:center;margin:0 0 14px}
+  body .bnr-key .vt-c.lect .bl-art{grid-area:art;flex:none;height:280px;display:flex;align-items:center;justify-content:center}
+  body .bnr-key .vt-c.lect .bl-art img{height:100%;width:auto;max-width:100%;object-fit:contain}
+  body .bnr-key .vt-c.lect .ban-b{grid-area:b;align-self:start;margin:0;gap:10px}
+  body .bnr-key .vt-c.lect .ban-t{font-size:30px}
+  body .bnr-key .vt-c.lect .ban-acts{flex-direction:column;align-items:center;gap:10px;margin-top:8px}
+}
+/* окно события, вертикально: картинка сверху во всю ширину, текст под ней (как на телефоне, только крупнее) */
+@media (min-width:761px) and (max-width:1023px){
+  body.evm-wide .modal-box.evm{display:block;overflow:auto;width:min(680px,100%);max-height:calc(100vh - 88px)}
+  body.evm-wide .evm .m-grid{grid-template-columns:minmax(0,1fr)}
+  body.evm-wide .evm .m-grid > .ph{aspect-ratio:auto;height:300px;min-height:0}
+  body .evm .ev-ph:not(.sm):not(.ev-none) img{object-fit:contain}
+  body.evm-wide .evm .m-txt{max-height:none;overflow:visible;padding:32px 44px 0}
+  body.evm-wide .evm .m-cta{padding:20px 0 32px}
+}
+
+/* Афиша, горизонтально: вкладки в шапке окна помещаются целиком (раньше «Детям» уезжали за край) */
+@media (min-width:861px) and (max-width:1279px){
+  body #afisha .af-tabs button{padding:0 8px;font-size:13.5px;gap:4px}
+}
+@media (min-width:861px) and (max-width:1160px){ body #afisha .af-tabs button i{display:none} }
+/* Рилсы крупнее */
+@media (min-width:761px) and (max-width:1023px){ body #was .rb-view{--rh:clamp(440px,56vw,520px)} }
+@media (min-width:1024px) and (max-width:1279px){ body #was .rb-view{--rh:clamp(450px,44vw,520px)} }
+
+/* «Чем ещё заняться»: заголовок по центру, карточки — лентой, листаются (вертикально видно 2 с хвостиком, горизонтально — 3) */
+@media (min-width:761px) and (max-width:1279px){
+  body #who .sc-head{text-align:center}
+  body.scv-split .sc-cards{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:calc((100% - 24px) / 2.35);overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:-12px;padding:0 12px;scroll-padding-inline:12px;overscroll-behavior-x:contain}
+  body.scv-split .sc-cards::-webkit-scrollbar{display:none}
+  body.scv-split .sc-c{scroll-snap-align:start}
+  body #who .sc-dots{display:flex;justify-content:center;align-items:center;gap:2px;margin-top:18px}
+  body #who .sc-dots button{appearance:none;box-sizing:content-box;width:6px;height:6px;padding:0;border:6px solid transparent;border-radius:9px;background:rgba(20,48,32,.22);background-clip:padding-box;cursor:pointer;transition:width .3s var(--ease),background-color .3s var(--ease)}
+  body #who .sc-dots button.on{width:20px;background-color:var(--fk-phthalo)}
+}
+@media (min-width:1024px) and (max-width:1279px){
+  body.scv-split .sc-cards{grid-auto-columns:calc((100% - 36px) / 3.25)}
+}
+
+/* «Как добраться»: заголовок, плашка ТРК и строка «Внутри ТРК» — по центру; «На машине» и «Вызвать такси» — в один ряд */
+@media (min-width:761px) and (max-width:1279px){
+  body .rt .rt-top{align-items:center;text-align:center}
+  body .rt .rt-hd{align-items:center;text-align:center}
+  body .rt .rt-top2 .rt-sub{justify-content:center}
+  body .rt .rt-in{text-align:center}
+}
+@media (min-width:761px) and (max-width:1199px){
+  body .rt-d .rd-pane{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+  body .rt-d .rd-pane > .rd-card:nth-child(-n+2){grid-column:1/-1}
+  body .rt-d .rd-sx{display:none}
+  body .rt-d .rd-sm{display:inline}
+}
+
+/* «Организаторам», горизонтально: «Откройте корнер» и «Расскажите о бренде» — в две колонки, картинка сверху, текст под ней */
+@media (min-width:1024px) and (max-width:1279px){
+  body .pt .pt-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  body .pt .pt-c{display:flex;flex-direction:column;min-height:0}
+  body .pt .pt-pic{flex:none;aspect-ratio:12/5}
+  body .pt .pt-ct{flex:1}
+}
+
+/* Подвал: «Контакты» во всю ширину, но компактно — адрес и часы | телефон и соцсети | рука с бокалом справа;
+   ниже «Разделы» и «Сотрудничество» в две колонки; нижняя строка — документы, под ними копирайт слева и логотипы справа */
+@media (min-width:761px) and (max-width:1279px){
+  body .ft .ft-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  body .ft .ft-con{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"h h" "addr tel" "hrs soc";align-items:start;column-gap:32px;padding-right:clamp(170px,22vw,240px)}
+  body .ft .ft-con .ft-h{grid-area:h}
+  body .ft .ft-con .ft-addr{grid-area:addr;margin:0}
+  body .ft .ft-con .ft-hrs{grid-area:hrs;margin:10px 0 0}
+  body .ft .ft-con .ft-tel{grid-area:tel;margin:0!important;padding-top:4px}
+  body .ft .ft-con .ft-soc{grid-area:soc;margin:0;padding-top:16px}
+  body .ft .ft-bot{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"nav nav" "copy marks";align-items:center;gap:18px 24px}
+  body .ft .ft-bot nav{grid-area:nav}
+  body .ft .ft-bot .ft-copy{grid-area:copy}
+  body .ft .ft-bot .ft-marks{grid-area:marks;margin-left:0}
+}
 </style>
 <script>
 /* решения созвона 2 ноября: рестораны вторым блоком, афиша — ближайшие 3 дня, крупная схема, универсальное окно события */
