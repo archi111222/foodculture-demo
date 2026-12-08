@@ -213,9 +213,10 @@ function flatSVG(opts){
     if(x.c==='pt') return;
     if(x.k==='el1'){ o+='<circle class="atr" cx="'+((b[0]+b[2])/2)+'" cy="'+((b[1]+b[3])/2+6)+'" r="34"/><circle class="atr-in" cx="'+((b[0]+b[2])/2)+'" cy="'+((b[1]+b[3])/2+6)+'" r="22"/>'; return; }
     o+='<rect class="fb '+x.c+'" data-k="'+x.k+'" x="'+b[0]+'" y="'+b[1]+'" width="'+(b[2]-b[0])+'" height="'+(b[3]-b[1])+'"/>'; });
-  VAC.forEach(function(v){ var b=v.b, w=b[2]-b[0], h=b[3]-b[1], cx=(b[0]+b[2])/2, cy=(b[1]+b[3])/2, one=w>100;
+  var vacDraw=function(v){ var b=v.b, w=b[2]-b[0], h=b[3]-b[1], cx=(b[0]+b[2])/2, cy=(b[1]+b[3])/2, one=w>100;
     o+='<g class="vac vac-'+v.c+'" data-k="'+v.k+'"><rect class="vc-b" x="'+b[0]+'" y="'+b[1]+'" width="'+w+'" height="'+h+'"/><rect class="vc-p" x="'+b[0]+'" y="'+b[1]+'" width="'+w+'" height="'+h+'" fill="url(#vac-pt)"/><rect class="vc-r" x="'+(b[0]+.75)+'" y="'+(b[1]+.75)+'" width="'+(w-1.5)+'" height="'+(h-1.5)+'"/>'+
-      flatText(cx,cy,one?['Скоро открытие']:['Скоро','открытие'],'vac-t','',9)+'</g>'; });
+      flatText(cx,cy,one?['Скоро открытие']:['Скоро','открытие'],'vac-t','',9)+'</g>'; };
+  VAC.forEach(vacDraw);
   o+='<defs><filter id="fk-mono" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0.078  0 0 0 0 0.188  0 0 0 0 0.125  -0.2126 -0.7152 -0.0722 1 0"/></filter></defs>';
   [['mir',374,120,'Кинотеатр «Мираж ПИК»'],['col',126,471,'Colizeum']].forEach(function(m){
     var lg=LMK_LG[m[0]];
@@ -225,7 +226,7 @@ function flatSVG(opts){
   var cnKeys=Object.keys(CN); if(hl && CN[hl]) cnKeys=cnKeys.filter(function(n){ return n!==hl; }).concat(hl);
   cnKeys.forEach(function(n){
     var b=CN[n], r=restByN(n), w=b[2]-b[0], hh=b[3]-b[1], cx=(b[0]+b[2])/2;
-    if(!r || r.arc) return;
+    if(!r || r.arc){ vacDraw({k:'vc'+n, b:b, c:(+n%2?'g':'o')}); return; }
     var on=n===hl?' on':'', pd=6, lh=Math.min(hh-26,26), lw=Math.min(w-2*pd,w>70?84:42), ly=b[1]+pd+(hh-26-lh)/2, nm=snm(n,r), txt;
     if(r.lg && snOk(n,r) && SUBL[n]){ var sl=SUBL[n], lw3=w-14, lh3=Math.round(lw3/4.5), y0=b[1]+9;
       txt='<image class="tl-lg" href="'+lgMap(r)+'" x="'+(b[0]+7)+'" y="'+y0+'" width="'+lw3+'" height="'+lh3+'" preserveAspectRatio="xMidYMid meet"/>'+
