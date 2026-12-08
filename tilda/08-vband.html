@@ -74,10 +74,11 @@ document.dispatchEvent(new CustomEvent('fk:lib-ready'));
       capEl=d.querySelector('.vb-cap'), cap=capEl ? (capEl.textContent||'').replace(/\s+/g,' ').trim() : '';
   if(poster) v.setAttribute('poster', poster);
   // the loop starts only while the band is on screen and stops while a window is open
+  // (the band itself is watched: the video inside is position:fixed and only clipped by the band)
   function lockd(){ return document.documentElement.classList.contains('fk-lock'); }
   var seen=false;
   function play(){ if(!loop || lockd()) return; if(!v.src) v.src=loop; var p=v.play(); if(p && p.catch) p.catch(function(){}); }
-  if('IntersectionObserver' in window) new IntersectionObserver(function(es){ seen=es[0].isIntersecting; if(seen) play(); else v.pause(); },{threshold:.2}).observe(v);
+  if('IntersectionObserver' in window) new IntersectionObserver(function(es){ seen=es[0].isIntersecting; if(seen) play(); else v.pause(); },{threshold:.2}).observe(band);
   new MutationObserver(function(){ if(lockd()) v.pause(); else if(seen) play(); }).observe(document.documentElement,{attributes:true, attributeFilter:['class']});
   root.addEventListener('click', function(e){ if(!e.target.closest('[data-vb-open]') || !full) return;
     document.dispatchEvent(new CustomEvent('fk:open',{detail:{kind:'reel', src:full, poster:poster, cap:cap, label:'Видео о фудхолле', wide:true}})); });
