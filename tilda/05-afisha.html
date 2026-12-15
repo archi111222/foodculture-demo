@@ -247,9 +247,7 @@ document.dispatchEvent(new CustomEvent('fk:lib-ready'));
       if(sel){ var l=sel.offsetLeft-nt.offsetLeft, r=l+sel.offsetWidth; if(l<nt.scrollLeft+8) nt.scrollLeft=Math.max(0,l-24); else if(r>nt.scrollLeft+nt.clientWidth-8) nt.scrollLeft=r-nt.clientWidth+24; }
       tabsOv(nt); nt.addEventListener('scroll', function(){ tabsOv(nt); }, {passive:true}); }
     if(scrollV){ afFit(); var pn=mainEl.querySelector('.af-blk.rows'); if(pn){ pn.addEventListener('scroll', afFade, {passive:true});
-      pn.addEventListener('wheel', function(e){ if(e.ctrlKey || afNudging) return; var dy=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?innerHeight:1); if(!dy || Math.abs(e.deltaX)>Math.abs(e.deltaY)) return;
-        var end=pn.scrollTop+pn.clientHeight>=pn.scrollHeight-1, top=pn.scrollTop<=0;
-        if((dy>0 && end) || (dy<0 && top)){ e.preventDefault(); var de=document.documentElement, sb=de.style.scrollBehavior; de.style.scrollBehavior='auto'; scrollBy(0,dy); de.style.scrollBehavior=sb; } }, {passive:false}); } }
+      /* end of list: native scroll chaining (custom wheel handler removed 15 Dec) */ } }
     if(!scrollV && root.classList.contains('af-tsw')){ var nf=root.querySelector('#af-filter'); if(nf) tabsOv(nf); }
     chk();
   }

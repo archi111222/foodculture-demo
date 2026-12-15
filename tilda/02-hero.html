@@ -25,6 +25,7 @@ div.vb-fkhero .c-ev li.sk .sk-t{height:13px;flex:1;max-width:72%}
 div.vb-fkhero .c-ev ul.ld li{animation:vb-fkhero-in .45s ease both}
 @keyframes vb-fkhero-in{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){div.vb-fkhero .c-ev li.sk i,div.vb-fkhero .c-ev ul.ld li{animation:none}}
+/*fk-dec15f*/.vb-fkhero .logos-in{opacity:0;animation-play-state:paused;transition:opacity .5s ease}.vb-fkhero .logos-in.lg-go{opacity:1;animation-play-state:running}html:has(#allrecords[data-tilda-mode="edit"]) .vb-fkhero .logos-in{opacity:1}
 </style>
 <script id="fk-lib">
 (function(){
@@ -144,7 +145,11 @@ document.dispatchEvent(new CustomEvent('fk:lib-ready'));
 
   var lg=root.querySelector('.logos-in');
   function lgSpeed(){ if(!lg) return; var w=lg.scrollWidth/2; if(w) lg.style.animationDuration=Math.round(w/32)+'s'; }
-  addEventListener('load', lgSpeed); lgSpeed(); setTimeout(lgSpeed, 800);
+  (function(){ if(!lg) return; var ims=[].slice.call(lg.querySelectorAll('img')), left=ims.length, done=false;
+    function go(){ if(done) return; done=true; lgSpeed(); lg.classList.add('lg-go'); }
+    ims.forEach(function(im){ if(im.complete) left--; else { im.addEventListener('load', function(){ if(--left<=0) go(); }); im.addEventListener('error', function(){ if(--left<=0) go(); }); } });
+    if(left<=0) go(); setTimeout(go, 2500); })();
+  addEventListener('load', lgSpeed); setTimeout(lgSpeed, 800);
 
   var rec=root.closest('.t-rec');
   if(rec && !edit){ rec.classList.add('vb-fkhero-rec');
