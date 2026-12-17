@@ -148,7 +148,7 @@ document.dispatchEvent(new CustomEvent('fk:lib-ready'));
   function toEv(p){
     var c=chars(p), g=[]; try{ g=JSON.parse(p.gallery||'[]'); }catch(e){}
     var rep=c['повтор']||'', days=[]; if(/ежедн|каждый день/i.test(rep)) days=[0,1,2,3,4,5,6]; else WDRE.forEach(function(w){ if(w[0].test(rep.toLowerCase())) days.push(w[1]); });
-    var t=(c['вход']||'').toLowerCase(), st=c['статус']||c['важно']||'';
+    var t=(c['вход']||'').toLowerCase(), st='' /*fk-dec18: статусы переноса/отмены не показываем*/;
     var art=''; (g||[]).forEach(function(it){ var a=clean(it && it.alt||'').toLowerCase(); if(!art && a==='баннер') art=it.img||it.url||''; }); if(!art && g && g[0]) art=g[0].img||g[0].url||'';
     AF_ART[String(p.uid)]=art;
     return {id:String(p.uid), title:clean(p.title), type:typeKey(c['тип']), who:c['ведущий']||clean(p.descr), time:c['время']||'',

@@ -332,7 +332,7 @@ document.dispatchEvent(new CustomEvent('fk:lib-ready'));
   function toEv(p){ var c=chars(p), rep=c['повтор']||'', days=[];
     if(/ежедн|каждый день/i.test(rep)) days=[0,1,2,3,4,5,6]; else WDRE.forEach(function(w){ if(w[0].test(rep.toLowerCase())) days.push(w[1]); });
     return {id:String(p.uid), title:clean(p.title), short:c['коротко']||'', type:c['тип']||'', who:c['ведущий']||clean(p.descr), time:c['время']||'', rep:days.length?rep:'', days:days,
-      kids:/^(да|yes|\+)/i.test(c['детям']||''), entryT:c['вход']||'', age:c['возраст']||'', status:c['статус']||c['важно']||'', price:c['цена']||'',
+      kids:/^(да|yes|\+)/i.test(c['детям']||''), entryT:c['вход']||'', age:c['возраст']||'', status:'' /*fk-dec18*/, price:c['цена']||'',
       main:/^(да|yes|\+)/i.test(c['главное событие']||''), until:pdate(c['до']),
       text:clean(p.text), link:(p.buttonlink||'').trim(), date:pdate(c['дата']), img:evImg(p)}; }
   function evImg(p){ var g=[], u=''; try{ g=JSON.parse(p.gallery||'[]'); }catch(_){} (g||[]).forEach(function(it){ if(!u && it && (it.img||it.url)) u=it.img||it.url; }); return u; } /*fk-dec17e*/
