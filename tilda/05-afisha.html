@@ -37,7 +37,7 @@ div.vb-fkaf .dy>.dy-ev{grid-column:2;grid-row:1;min-width:0;width:100%}
 div.vb-fkaf .dy-ev>.ar{width:100%;min-width:0;box-sizing:border-box}
 #fk-dbg{position:fixed;left:8px;right:8px;bottom:8px;z-index:99999;max-height:45vh;overflow:auto;padding:10px 12px;background:rgba(13,8,2,.92);color:#fff;font:12px/1.45 ui-monospace,Menlo,monospace;white-space:pre-wrap;word-break:break-all}
 /*fk-dec17c*/@media (min-width:761px){div.vb-fkaf .mev,div.vb-fkaf.af-list .mev,div.vb-fkaf.af-list .mev.mev-lect{max-height:880px!important}}
-</style>
+/*fk-dec17e*/.fk-afpv{position:fixed;left:0;top:0;z-index:70;width:220px;height:275px;background:#143020;box-shadow:0 18px 40px -12px rgba(13,8,2,.45);pointer-events:none;opacity:0;transition:opacity .18s ease;will-change:transform}.fk-afpv img{width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .2s ease}.fk-afpv.ld img{opacity:1}.fk-afpv.on{opacity:1}@media (hover:none),(max-width:1023px){.fk-afpv{display:none}}</style>
 <script id="fk-lib">
 (function(){
 if(window.FK) return;
@@ -144,11 +144,13 @@ document.dispatchEvent(new CustomEvent('fk:lib-ready'));
     for(k in TYPES) if(TYPES[k].toLowerCase()===l || TYPES_PL[k].toLowerCase()===l) return k;
     if(!label) return ''; k='t-'+l; TYPES[k]=label; TYPES_PL[k]=label; return k; }
   function yes(v){ return /^(да|yes|\+|1|true)/i.test(String(v||'')); }
+  var AF_ART={}; /*fk-dec17e*/
   function toEv(p){
     var c=chars(p), g=[]; try{ g=JSON.parse(p.gallery||'[]'); }catch(e){}
     var rep=c['повтор']||'', days=[]; if(/ежедн|каждый день/i.test(rep)) days=[0,1,2,3,4,5,6]; else WDRE.forEach(function(w){ if(w[0].test(rep.toLowerCase())) days.push(w[1]); });
     var t=(c['вход']||'').toLowerCase(), st=c['статус']||c['важно']||'';
     var art=''; (g||[]).forEach(function(it){ var a=clean(it && it.alt||'').toLowerCase(); if(!art && a==='баннер') art=it.img||it.url||''; }); if(!art && g && g[0]) art=g[0].img||g[0].url||'';
+    AF_ART[String(p.uid)]=art;
     return {id:String(p.uid), title:clean(p.title), type:typeKey(c['тип']), who:c['ведущий']||clean(p.descr), time:c['время']||'',
       date:pdate(c['дата']), until:pdate(c['до']), recur:days.length?days:null, rep:days.length?rep:'', kids:yes(c['детям']),
       entryT:c['вход']||'', entry:/вконтакт|личн|\bvk\b/.test(t)?'dm':/регистрац|организатор/.test(t)?'org':/билет/.test(t)?'paid':/свобод/.test(t)?'free':'',
@@ -323,6 +325,19 @@ document.dispatchEvent(new CustomEvent('fk:lib-ready'));
     if((t=ev.target.closest('[data-ev]'))){ ev.preventDefault(); emit('fk:open',{kind:'ev', id:t.getAttribute('data-ev'), date:t.getAttribute('data-d')}); }
   });
   root.addEventListener('keydown', function(e){ var r=e.target.closest && e.target.closest('div[role="button"][data-ev]'); if(r && (e.key==='Enter'||e.key===' ')){ e.preventDefault(); r.click(); } });
+  // fk-dec17e: picture preview next to the cursor on desktop
+  (function(){ var mq=matchMedia('(hover:hover) and (pointer:fine) and (min-width:1024px)'), pv=null, cur=null, raf=0, mx=0, my=0;
+    function el(){ if(pv) return pv; pv=document.createElement('div'); pv.className='fk-afpv'; pv.setAttribute('aria-hidden','true'); pv.innerHTML='<img alt="" decoding="async">'; document.body.appendChild(pv); return pv; }
+    function place(){ raf=0; if(!pv) return; var w=pv.offsetWidth||220, h=pv.offsetHeight||275, x=mx+28, y=my-h/2; if(x+w>innerWidth-12) x=mx-28-w; y=Math.max(12,Math.min(innerHeight-h-12,y)); pv.style.transform='translate('+Math.round(x)+'px,'+Math.round(y)+'px)'; }
+    function hide(){ cur=null; if(pv) pv.classList.remove('on'); }
+    root.addEventListener('pointerover', function(e){ if(!mq.matches || e.pointerType==='touch') return; var r=e.target.closest && e.target.closest('.ar[data-ev]'); if(!r || r===cur) return;
+      var u=AF_ART[r.getAttribute('data-ev')]; if(!u){ hide(); return; } cur=r; var p=el(), im=p.firstChild;
+      if(im.getAttribute('src')!==u){ p.classList.remove('ld'); im.onload=function(){ p.classList.add('ld'); }; im.src=u; } else p.classList.add('ld');
+      mx=e.clientX; my=e.clientY; place(); p.classList.add('on'); });
+    root.addEventListener('pointermove', function(e){ if(!cur) return; mx=e.clientX; my=e.clientY; if(!raf) raf=requestAnimationFrame(place); });
+    root.addEventListener('pointerout', function(e){ if(!cur) return; var to=e.relatedTarget; if(to && cur.contains(to)) return; var r2=to && to.closest && to.closest('.ar[data-ev]'); if(r2 && AF_ART[r2.getAttribute('data-ev')]) return; hide(); });
+    addEventListener('scroll', hide, {passive:true}); root.addEventListener('scroll', hide, true); root.addEventListener('click', hide); document.addEventListener('fk:open', hide);
+  })();
   // «Вся афиша» / lectorium links in other blocks choose a type here
   document.addEventListener('fk:af-type', function(ev){ var t=ev.detail && ev.detail.type; if(t){ afType=t; afWeeks=1; if(EVENTS.length) render(); } });
   addEventListener('resize', function(){ clearTimeout(render.t); render.t=setTimeout(function(){ if(!EVENTS.length) return; var sv=matchMedia('(min-width:861px) and (orientation:landscape),(min-width:1201px)').matches; if(sv!==afScrollWas) render(); else { if(sv) afFit(); afBal(); } chk(); },100); });

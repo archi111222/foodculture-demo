@@ -42,7 +42,7 @@ div.vb-fkwin .m-fm input::placeholder{color:#B5A88F;opacity:1}
 div.vb-fkwin .cal-top{padding-right:56px}
 @media (max-width:640px){div.vb-fkwin .cal-top{padding-right:52px;margin-top:6px}div.vb-fkwin .cal-top h3,div.vb-fkwin .cal-top span{font-size:30px}}
 /*fk-dec17*/div.vb-fkwin .m-one.rl{gap:0;max-width:720px}div.vb-fkwin .m-one.rl>h3{margin-bottom:14px}div.vb-fkwin .rl .rl-lead{color:var(--fk-muted);font-size:16px;line-height:1.5;margin:0 0 8px}div.vb-fkwin .rl .rl-h{font-size:17px;font-weight:700;line-height:1.3;color:var(--fk-phthalo);margin:26px 0 10px}div.vb-fkwin .rl .rl-p{font-size:15px;line-height:1.5;color:var(--fk-phthalo);margin:0 0 10px}div.vb-fkwin .rl .rl-h+.rl-p{margin-top:0}div.vb-fkwin .rl .rl-l{gap:7px;font-size:15px;line-height:1.5;margin:0 0 10px}div.vb-fkwin .rl .rl-l b{font-weight:700}div.vb-fkwin .rl>.rl-p:last-child{margin-top:22px;padding-top:18px;border-top:1px solid var(--fk-line);color:var(--fk-muted)}@media (max-width:640px){div.vb-fkwin .rl .rl-h{font-size:16px;margin-top:22px}div.vb-fkwin .rl .rl-l,div.vb-fkwin .rl .rl-p{font-size:14.5px}}
-</style>
+/*fk-dec17e*/div.vb-fkwin .m-grid>.ph.ev-ph.ev-img,div.vb-fkwin.gt .m-grid>.ph.ev-ph.ev-img{background:var(--fk-phthalo);position:relative;overflow:hidden;padding:0}div.vb-fkwin .m-grid>.ph.ev-ph.ev-img::before,div.vb-fkwin .m-grid>.ph.ev-ph.ev-img::after,div.vb-fkwin.gt .m-grid>.ph.ev-ph.ev-img::after{content:none}div.vb-fkwin .m-grid>.ph.ev-ph.ev-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;display:block}</style>
 <script id="fk-lib">
 (function(){
 if(window.FK) return;
@@ -334,7 +334,8 @@ document.dispatchEvent(new CustomEvent('fk:lib-ready'));
     return {id:String(p.uid), title:clean(p.title), short:c['коротко']||'', type:c['тип']||'', who:c['ведущий']||clean(p.descr), time:c['время']||'', rep:days.length?rep:'', days:days,
       kids:/^(да|yes|\+)/i.test(c['детям']||''), entryT:c['вход']||'', age:c['возраст']||'', status:c['статус']||c['важно']||'', price:c['цена']||'',
       main:/^(да|yes|\+)/i.test(c['главное событие']||''), until:pdate(c['до']),
-      text:clean(p.text), link:(p.buttonlink||'').trim(), date:pdate(c['дата'])}; }
+      text:clean(p.text), link:(p.buttonlink||'').trim(), date:pdate(c['дата']), img:evImg(p)}; }
+  function evImg(p){ var g=[], u=''; try{ g=JSON.parse(p.gallery||'[]'); }catch(_){} (g||[]).forEach(function(it){ if(!u && it && (it.img||it.url)) u=it.img||it.url; }); return u; } /*fk-dec17e*/
   function nextDate(e){ if(!e.date) return null; if(!e.days.length) return e.date;
     var t=new Date(); t=new Date(t.getFullYear(),t.getMonth(),t.getDate()); var x=new Date(Math.max(e.date,t));
     for(var k=0;k<8;k++){ if(e.days.indexOf(x.getDay())>=0) return x; x=new Date(x.getFullYear(),x.getMonth(),x.getDate()+1); } return e.date; }
@@ -357,7 +358,7 @@ document.dispatchEvent(new CustomEvent('fk:lib-ready'));
       var txt='<div class="m-txt">'+back+'<span class="k">'+esc(k)+'</span><h3>'+esc(e.title)+'</h3>'+(e.who?'<p>'+wait(e.who)+'</p>':'')+
         '<div class="m-meta"><div><span>Когда</span><b>'+wait(when)+'</b></div>'+(cond?'<div><span>Вход</span><b>'+esc(cond)+'</b></div>':'')+(e.status?'<div><span>Важно</span><b>'+esc(e.status)+'</b></div>':'')+'</div>'+
         (e.text?evText(e.text):'')+(cta?'<div class="m-cta">'+cta+'</div>':'')+'</div>';
-      (fromCal?openTop:open)('<div class="m-grid"><div class="ph ev-ph ev-none" aria-hidden="true"><svg class="ev-lg" viewBox="0 0 248.35 30.98"><use href="'+I('lg-h')+'"/></svg><span>'+esc(e.type)+'</span></div>'+txt+'</div>', e.title, 'evm');
+      (fromCal?openTop:open)('<div class="m-grid">'+(e.img?'<div class="ph ev-ph ev-img"><img src="'+esc(e.img)+'" alt="'+esc(e.title)+'" decoding="async"></div>':'<div class="ph ev-ph ev-none" aria-hidden="true"><svg class="ev-lg" viewBox="0 0 248.35 30.98"><use href="'+I('lg-h')+'"/></svg><span>'+esc(e.type)+'</span></div>')+txt+'</div>', e.title, 'evm');
     });
   }
 
