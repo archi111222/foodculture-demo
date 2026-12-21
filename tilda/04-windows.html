@@ -286,7 +286,7 @@ document.dispatchEvent(new CustomEvent('fk:lib-ready'));
       '<div class="pod-go"><a class="btn'+(cl?' is-off':'')+'" href="'+esc(url||PODNOS)+'" target="_blank" rel="noopener" data-pod-go'+(cl?' aria-disabled="true"':'')+'>Открыть меню '+ico('i-ext')+'</a>'+
       '<small>Включён VPN? Выключите его — иначе меню не откроется.</small></div></div>', 'Электронное меню', 'podm');
     var go=box2.querySelector('[data-pod-go]');
-    if(!cl) go.addEventListener('pointerdown', function(){ setTimeout(function(){ if(!modal2.hidden && box2.contains(go)) closeTop(); },400); });
+    if(!cl) go.addEventListener('click', function(){ /*fk-dec21 pod tap*/ setTimeout(function(){ if(!modal2.hidden && box2.contains(go)) closeTop(); },600); });
   }
   function podFlash(){ var n=box2.querySelector('.pod-closed'); if(!n) return; n.classList.remove('flash'); void n.offsetWidth; n.classList.add('flash'); }
   function openSite(url, name){
