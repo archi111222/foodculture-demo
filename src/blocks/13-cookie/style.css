@@ -1,0 +1,50 @@
+/* Основа блока */
+.vb-fkck {
+  --fk-ochre: #F8EDD9; --fk-phthalo: #143020; --fk-grass: #32703A;
+  --f-head: 'Montserrat', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --f-body: 'Montserrat', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --ease: cubic-bezier(.22, .61, .36, 1); color-scheme: light; overflow: visible;
+  -moz-osx-font-smoothing: grayscale; font: 400 16px/1.55 var(--f-body); -webkit-font-smoothing: antialiased;
+  background: var(--fk-ochre); color: var(--fk-phthalo);
+}
+.vb-fkck * { box-sizing: border-box }
+.vb-fkck.ck-ed { padding: 16px }
+.vb-fkck p { margin: 0; text-wrap: pretty }
+.vb-fkck a {
+  text-decoration: underline; text-underline-offset: 3px; color: inherit;
+  transition-property: color, background-color, border-color, box-shadow, opacity; transition-duration: .4s;
+  transition-timing-function: var(--ease);
+}
+.vb-fkck button {
+  color: inherit; transition-property: color, background-color, border-color, box-shadow, opacity;
+  transition-duration: .4s; transition-timing-function: var(--ease);
+}
+@media (prefers-reduced-motion:reduce) {
+  .vb-fkck * { transition: none !important }
+}
+
+/* Плашка */
+.vb-fkck .ck {
+  position: fixed; right: 16px; bottom: 16px; z-index: 60; display: flex; flex-direction: column;
+  align-items: stretch; gap: 12px; max-width: 440px; padding: 20px 20px 18px; font: 400 13.5px/1.45 var(--f-body);
+  box-shadow: 0 10px 30px -12px rgba(20, 48, 32, .35); opacity: 0; background: #fff; color: var(--fk-phthalo);
+  transform: translateY(12px); transition: opacity .25s ease, transform .25s ease;
+}
+.vb-fkck .ck[hidden] { display: none }
+.vb-fkck.ck-ed .ck { position: static; max-width: 520px; margin: 0 auto; opacity: 1; transform: none }
+.vb-fkck .ck.on { opacity: 1; transform: none }
+.vb-fkck .ck-t { font: 700 16px/1.2 var(--f-head); text-transform: uppercase; letter-spacing: -.01em }
+.vb-fkck .ck-p { font: 400 13.5px/1.45 var(--f-body) }
+.vb-fkck .ck-b { display: flex; gap: 8px }
+.vb-fkck .ck-b button {
+  appearance: none; flex: 1 1 0; height: 42px; padding: 0 16px; cursor: pointer; font: 600 14px/1 var(--f-body);
+}
+.vb-fkck .ck-b button:focus-visible { outline: 2px solid var(--fk-grass); outline-offset: 2px }
+.vb-fkck .ck-ok { border: 0; background: var(--fk-phthalo); color: #fff }
+.vb-fkck .ck-ok:hover { background: var(--fk-grass) }
+.vb-fkck .ck-no { border: 1.5px solid var(--fk-phthalo); background: #fff; color: var(--fk-phthalo) }
+.vb-fkck .ck-no:hover { background: var(--fk-ochre) }
+@media (max-width:640px) {
+  .vb-fkck .ck { left: 10px; right: 10px; bottom: 10px; gap: 10px; padding: 16px 16px 14px }
+  .vb-fkck .ck-p { font-size: 13px }
+}

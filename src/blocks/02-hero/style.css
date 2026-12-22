@@ -1,0 +1,520 @@
+/* Основа блока */
+.vb-fkhero {
+  --fk-ochre: #F8EDD9; --fk-tan: #F8B66A; --fk-tango: #E3663F; --fk-phthalo: #143020; --fk-grass: #32703A;
+  --fk-muted: #6B5F52; --fk-line: #E3D3B4;
+  --f-head: 'Montserrat', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --f-body: 'Montserrat', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --ease: cubic-bezier(.22, .61, .36, 1); color-scheme: light; -moz-osx-font-smoothing: grayscale;
+  font: 400 16px/1.55 var(--f-body); -webkit-font-smoothing: antialiased; background: var(--fk-ochre);
+  color: var(--fk-phthalo);
+}
+.vb-fkhero * { box-sizing: border-box }
+.vb-fkhero img { max-width: 100% }
+.vb-fkhero h2 {
+  margin: 0; font: 700 clamp(30px, 2.8vw, 42px)/1.06 var(--f-head); letter-spacing: -.01em; text-wrap: balance;
+  color: var(--fk-ochre);
+}
+.vb-fkhero p { max-width: 42ch; margin: 0; font-size: 17px; line-height: 1.45; text-wrap: pretty; color: rgba(248, 237, 217, .82) }
+.vb-fkhero h1 { font-family: var(--f-head); text-wrap: balance }
+.vb-fkhero .hero {
+  --pad: 12px; --col: 352px; --safe-r: 0px; position: relative; display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--col); gap: 12px;
+  height: calc(100svh - env(safe-area-inset-top, 0px)); min-height: 660px; max-height: 1040px; padding: var(--pad);
+  color: var(--fk-phthalo); background: var(--fk-ochre);
+}
+.vb-fkhero button { font: inherit }
+.vb-fkhero a, .vb-fkhero button {
+  text-decoration: none; color: inherit;
+  transition: background-color .4s var(--ease), color .4s var(--ease), border-color .4s var(--ease), opacity .4s var(--ease);
+}
+.vb-fkhero .ico { flex: none; display: block; width: 16px; height: 16px; transition: transform .25s }
+.vb-fkhero .all .ico { width: 14px; height: 14px; color: var(--fk-tango) }
+.vb-fkhero .all:hover .ico { transform: translateX(3px); animation: .6s ease-out forwards vb-fkhero-nudge }
+.vb-fkhero a:hover .ico { transform: translateX(3px) }
+.vb-fkhero .card {
+  --cpx: 22px; position: relative; display: block; min-height: 0; padding: 20px 22px; overflow: hidden;
+  background: var(--fk-ochre); transition: background-color .4s var(--ease);
+}
+.vb-fkhero .all {
+  display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; padding-bottom: 0;
+  font: 600 14px/1 var(--f-body); border-bottom: 0;
+}
+@media (min-width:1280px) and (hover:hover) {
+  .t-rec.vb-fkhero-rec { position: sticky; top: 0; z-index: 0 }
+  .t-rec.vb-fkhero-rec+.t-rec { position: relative; z-index: 1; box-shadow: 0 -20px 48px rgba(13, 8, 2, .3) }
+}
+@media (min-width:1921px) {
+  .vb-fkhero .hero { max-width: 1920px; margin-left: auto; margin-right: auto }
+}
+@media (max-width:1200px) {
+  .vb-fkhero .hero { --col: 320px }
+}
+@media (max-width:1024px) {
+  .vb-fkhero .hero { --col: 300px }
+}
+@media (max-width:1023px) {
+  .vb-fkhero .hero { height: auto; min-height: 0; max-height: none }
+}
+@media (min-width:761px) and (max-width:1023px) {
+  .vb-fkhero .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) }
+}
+@media (max-width:760px) {
+  .vb-fkhero p { font-size: 15px }
+  .vb-fkhero .hero { --safe-r: 0px; display: block; padding: 10px }
+}
+@media (max-height:820px) {
+  .vb-fkhero .card { --cpx: 20px; padding: 16px 20px }
+}
+@media (prefers-reduced-motion:reduce) {
+  .vb-fkhero * { transition: none !important }
+}
+
+/* Строка меню поверх слайда */
+.vb-fkhero .hnav {
+  position: absolute; z-index: 3; left: 32px; top: 24px; right: calc(var(--safe-r) + 32px); display: flex;
+  align-items: center; gap: 36px; height: 44px;
+}
+.vb-fkhero .hnav .logo { display: inline-flex; align-items: center; flex: none; line-height: 0; color: var(--fk-ochre) }
+.vb-fkhero .logo svg { display: block; width: auto; height: 19px }
+.vb-fkhero .hnav nav { display: flex; gap: 24px }
+.vb-fkhero .hnav nav a { font-size: 15px; white-space: nowrap; font-weight: 600; color: rgba(248, 237, 217, .88) }
+.vb-fkhero .hnav nav a:hover { color: var(--fk-ochre) }
+.vb-fkhero .burger {
+  appearance: none; display: none; width: 42px; height: 42px; margin-left: auto; cursor: pointer; border-radius: 0;
+  border: 1px solid rgba(248, 237, 217, .4); background: 0 0;
+}
+.vb-fkhero .hnav i, .vb-fkhero .hnav i::before, .vb-fkhero .hnav i::after {
+  display: block; width: 18px; height: 2px; margin: 0 auto; border-radius: 2px; background: var(--fk-ochre);
+  transition: transform .3s var(--ease), top .3s var(--ease), background-color .2s ease;
+}
+.vb-fkhero .hnav i { position: relative }
+.vb-fkhero .hnav i::before, .vb-fkhero .hnav i::after { content: ''; position: absolute }
+.vb-fkhero .hnav i::before { top: -6px }
+.vb-fkhero .hnav i::after { top: 6px }
+@media (max-width:1120px) {
+  .vb-fkhero .hnav nav { display: none }
+  .vb-fkhero .burger { display: inline-block }
+}
+@media (max-width:760px) {
+  .vb-fkhero .hnav { left: 20px; right: 20px; top: 14px }
+}
+
+/* Полоски, номер слайда и стрелки */
+.vb-fkhero .sl-ctrl {
+  position: absolute; z-index: 3; right: calc(var(--safe-r) + 40px); bottom: 40px; display: flex;
+  align-items: center; gap: 18px;
+}
+.vb-fkhero .sl-num {
+  min-width: 58px; font: 600 14px/1 var(--f-body); font-variant-numeric: tabular-nums; letter-spacing: .04em;
+  color: var(--fk-ochre);
+}
+.vb-fkhero .sl-num span { color: rgba(248, 237, 217, .5) }
+.vb-fkhero .bars { display: flex; gap: 6px }
+.vb-fkhero .bars .done::after { transform: scaleX(1) }
+.vb-fkhero .bars .on::after { animation: 7s linear forwards vb-fkhero-fill }
+.vb-fkhero .bars :first-child.on::after { animation-duration: 9.2s }
+.vb-fkhero .sl:focus-within .bars .on::after, .vb-fkhero .sl:hover .bars .on::after { animation: none; transform: scaleX(1) }
+.vb-fkhero .bars i {
+  position: relative; display: block; width: 34px; height: 2px; box-sizing: content-box; overflow: hidden;
+  cursor: pointer; border-block: 10px solid transparent; background-color: rgba(248, 237, 217, .25);
+  background-clip: padding-box;
+}
+.vb-fkhero .bars i::after {
+  content: ""; position: absolute; inset: 0; background: var(--fk-ochre); transform-origin: 0 50%;
+  transform: scaleX(0);
+}
+.vb-fkhero .arrs { display: flex; gap: 6px }
+.vb-fkhero .arr {
+  appearance: none; display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 42px;
+  cursor: pointer; border-radius: 0; border: 1px solid rgba(248, 237, 217, .45); background: 0 0;
+  color: var(--fk-ochre);
+}
+.vb-fkhero .arr:hover { background: var(--fk-ochre); border-color: var(--fk-ochre); color: var(--fk-phthalo) }
+@media (max-width:1279px) {
+  .vb-fkhero .sl-num { display: none }
+}
+@media (min-width:761px) and (max-width:1279px) {
+  .vb-fkhero .bars i { width: 24px }
+}
+@media (max-width:760px) {
+  .vb-fkhero .sl-ctrl { right: 20px; bottom: 22px; gap: 12px }
+  .vb-fkhero .hero>.sl-ctrl { position: static; gap: 0; margin: -1px 0 0 }
+  .vb-fkhero .bars { flex: 1 }
+  .vb-fkhero .bars i { flex: 1; width: auto; height: 3px; background-color: rgba(20, 48, 32, .16) }
+  .vb-fkhero .bars i::after { background: var(--fk-phthalo) }
+  .vb-fkhero .arrs { display: none }
+  .vb-fkhero .arr { width: 38px; height: 38px }
+}
+@media (prefers-reduced-motion:reduce) {
+  .vb-fkhero .bars .on::after { animation: none }
+}
+
+/* Слайды */
+.vb-fkhero .sl-hog { --pos: 74% 50% }
+.vb-fkhero .slide {
+  position: absolute; inset: 0; overflow: hidden; opacity: 0; background: var(--fk-phthalo);
+  transition: opacity .6s;
+}
+.vb-fkhero .slide::after {
+  content: ""; position: absolute; inset: 0; z-index: 0;
+  background: var(--fk-phthalo) var(--img) var(--pos, center)/cover no-repeat; transform: scale(1.01);
+  transform-origin: var(--org, 50% 50%);
+}
+.vb-fkhero .slide::before {
+  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(180deg, rgba(13, 8, 2, .72) 0, rgba(13, 8, 2, .28) 12%, rgba(13, 8, 2, 0) 24%), radial-gradient(ellipse 80% 75% at 0 100%, rgba(13, 8, 2, .88) 0, rgba(13, 8, 2, .6) 42%, rgba(13, 8, 2, 0) 78%), linear-gradient(0deg, rgba(13, 8, 2, .7) 0, rgba(13, 8, 2, 0) 46%);
+}
+.vb-fkhero .slide.on { z-index: 1; opacity: 1 }
+.vb-fkhero .slide.on::after { animation: 9s ease-out forwards vb-fkhero-kb }
+.vb-fkhero .slide.has-vid::after { content: none }
+.vb-fkhero .sl-photo, .vb-fkhero .sl-video { display: none }
+.vb-fkhero .st {
+  position: absolute; z-index: 2; left: 40px; bottom: 40px; display: flex; flex-direction: column;
+  align-items: flex-start; gap: 12px; width: min(520px, calc(100% - var(--safe-r) - 420px));
+}
+.vb-fkhero .k {
+  font-size: 13px; line-height: 1.3; letter-spacing: .08em; text-transform: uppercase; font-weight: 600;
+  color: rgba(248, 237, 217, .78);
+}
+.vb-fkhero .acts { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; margin-top: 10px }
+.vb-fkhero .hbtn {
+  --shc: 248, 237, 217; --sha: .26; appearance: none; display: inline-flex; align-items: center;
+  justify-content: center; gap: 8px; height: 48px; padding: 0 24px; cursor: pointer;
+  font: 600 15px/1 var(--f-body); white-space: nowrap; border-radius: 0;
+  box-shadow: 0 8px 24px -8px rgba(var(--shc), var(--sha)); border: 0; background: var(--fk-ochre);
+  color: var(--fk-phthalo);
+  transition: background-color .4s var(--ease), color .4s var(--ease), border-color .4s var(--ease), box-shadow .45s var(--ease), transform .4s var(--ease);
+}
+.vb-fkhero .sl-hog .hbtn { font: inherit }
+.vb-fkhero .hbtn::after {
+  content: ""; flex: none; width: 14px; height: 14px; background: var(--fk-tango);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M6 3 11 8l-5 5' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='square'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M6 3 11 8l-5 5' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='square'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+.vb-fkhero .hbtn:hover {
+  box-shadow: 0 12px 30px -8px rgba(var(--shc), calc(var(--sha) * 1.3)); background: #fff;
+  transform: translateY(-1px);
+}
+.vb-fkhero .hbtn:active {
+  box-shadow: 0 4px 12px -6px rgba(var(--shc), var(--sha)); transform: translateY(0); transition-duration: .08s;
+}
+.vb-fkhero .hbtn:hover::after { animation: .6s ease-out forwards vb-fkhero-nudge }
+.vb-fkhero .sl-main::before {
+  background: linear-gradient(rgba(13, 8, 2, .68) 0, rgba(13, 8, 2, .26) 12%, rgba(13, 8, 2, 0) 24%), linear-gradient(0deg, rgba(13, 8, 2, .62) 0, rgba(13, 8, 2, .24) 18%, rgba(13, 8, 2, 0) 36%), radial-gradient(72% 56% at 0 100%, rgba(13, 8, 2, .52) 0, rgba(13, 8, 2, .18) 55%, rgba(13, 8, 2, 0) 100%);
+}
+.vb-fkhero .sl-vid {
+  position: absolute; inset: 0; z-index: 0; display: block; width: 100%; height: 100%; object-fit: cover;
+  object-position: 50% 50%; background: var(--fk-phthalo);
+}
+.vb-fkhero .ttl {
+  position: absolute; z-index: 2; left: 40px; top: auto; bottom: 40px; display: flex; flex-direction: column;
+  align-items: flex-start; margin: 0; font-weight: 700; transform: none;
+}
+.vb-fkhero .ttl-d {
+  margin-bottom: clamp(10px, 1.4cqw, 18px); font: 600 clamp(14px, 1.35cqw, 19px)/1.35 var(--f-body);
+  letter-spacing: .08em; text-transform: uppercase; text-wrap: pretty; text-align: left;
+  color: rgba(248, 237, 217, .86);
+}
+.vb-fkhero .ttl-n { display: block; line-height: 0; color: var(--fk-ochre) }
+.vb-fkhero .ttl-n svg { display: block; height: auto; width: min(54cqw, 800px) }
+.vb-fkhero .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap }
+@media (min-width:761px) and (max-width:1279px) {
+  .vb-fkhero .ttl { bottom: 36px }
+}
+@media (max-width:1024px) {
+  .vb-fkhero .st { bottom: 96px; width: min(520px, calc(100% - var(--safe-r) - 80px)) }
+}
+@media (max-width:760px) {
+  .vb-fkhero .sl-hog { --pos: 71% 50% }
+  .vb-fkhero .sl-hog::after { background-color: #062a22; background-size: auto 58%; background-position: 72% 0 }
+  .vb-fkhero .sl-hog::before {
+    background: linear-gradient(180deg, rgba(13, 8, 2, .6) 0, rgba(13, 8, 2, 0) 16%), linear-gradient(0deg, #062a22 0, #062a22 42%, rgba(6, 42, 34, 0) 56%);
+  }
+  .vb-fkhero .st { left: 20px; bottom: 26px; width: calc(100% - 40px) }
+  .vb-fkhero .ttl { left: 20px; bottom: 26px }
+  .vb-fkhero .ttl-n svg { width: min(86cqw, 460px) }
+}
+@media (max-width:760px) and (max-height:740px) {
+  .vb-fkhero .sl-hog p { display: none }
+}
+@media (hover:none) {
+  .vb-fkhero .hbtn:hover { transform: none }
+}
+@media (prefers-reduced-motion:reduce) {
+  .vb-fkhero .slide.on::after { animation: none }
+  .vb-fkhero .hbtn:hover { transform: none }
+}
+
+/* Карусель */
+.vb-fkhero .sl {
+  position: relative; container-type: inline-size; min-width: 0; min-height: 0; overflow: hidden;
+  background: var(--fk-phthalo); color: var(--fk-ochre);
+}
+.vb-fkhero .fk-fr {
+  position: absolute; inset: -1px; z-index: 6; display: block; width: calc(100% + 2px); height: calc(100% + 2px);
+  pointer-events: none; overflow: visible;
+}
+.vb-fkhero .fk-fr path[stroke="#143020"] { stroke: var(--fk-grass) }
+@media (min-width:761px) and (max-width:1023px) {
+  .vb-fkhero .sl { grid-column: 1/-1; height: calc((100vw - 24px) * .6) }
+}
+@media (min-width:761px) and (max-width:1023px) and (max-height:600px) {
+  .vb-fkhero .sl { height: calc(100svh - 24px) }
+}
+@media (max-width:760px) {
+  .vb-fkhero .sl { height: clamp(440px, 62svh, 540px); touch-action: pan-y }
+}
+
+/* Карточка «Рестораны» */
+html:has(#allrecords[data-tilda-mode="edit"]) .vb-fkhero .logos-in { opacity: 1 }
+.vb-fkhero .c-rest { --lgh: 64px; display: flex; flex-direction: column; min-height: 220px; padding-bottom: 0; background: #fff }
+.vb-fkhero .c-rest:has(.c-rest-go:hover), .vb-fkhero .c-rest:hover { background: #fffcf6 }
+.vb-fkhero .c-rest-go { position: static; display: block }
+.vb-fkhero .c-rest-go::after { content: ""; position: absolute; inset: 0; z-index: 1 }
+.vb-fkhero .big {
+  display: flex; align-items: center; gap: 10px; font: 700 40px/1 var(--f-head); letter-spacing: -.01em;
+  color: var(--fk-phthalo);
+}
+.vb-fkhero .c-menu-btn .ico { color: var(--fk-tan); transition: transform .25s, color .25s }
+.vb-fkhero .big .ico { width: 22px; height: 22px; margin-top: 4px; color: var(--fk-tango) }
+.vb-fkhero .c-rest-go:focus-visible .ico, .vb-fkhero .c-rest-go:hover .ico { animation: .6s ease-out forwards vb-fkhero-nudge }
+.vb-fkhero .c-menu-btn:hover .ico { transform: translateX(3px) }
+.vb-fkhero .sub { display: block; margin-top: 10px; font-size: 15px; text-wrap: pretty; color: var(--fk-muted) }
+.vb-fkhero .c-art {
+  position: relative; flex: 1 1 auto; display: flex; align-items: flex-end; container-type: size;
+  justify-content: center; gap: 12px; min-height: 72px; margin: 18px 0 0;
+}
+.vb-fkhero .art {
+  --h: min(100cqh, 150px, calc((100cqw - 12px) / 1.08)); display: block; flex: none; width: auto;
+  overflow: visible; transform: translateX(calc(var(--h) * .1388));
+}
+.vb-fkhero .art-roll { height: calc(var(--h) * .62); aspect-ratio: 23.55/47.1 }
+.vb-fkhero .c-art g { transform-box: fill-box }
+.vb-fkhero .rl-all { transform-origin: 50% 100% }
+.vb-fkhero .c-rest:hover .rl-all { animation: .55s ease-out both vb-fkhero-roll }
+.vb-fkhero .c-art .kd { fill: var(--fk-phthalo) }
+.vb-fkhero .c-art .kt { fill: var(--fk-tan) }
+.vb-fkhero .c-art .ka { fill: var(--fk-tango) }
+.vb-fkhero .c-art .kl { stroke: var(--fk-ochre) }
+.vb-fkhero .art-ramen { aspect-ratio: 64/84.4; height: var(--h) }
+.vb-fkhero .c-art .r-n { transform-box: view-box }
+.vb-fkhero .c-rest:hover .r-n { animation: .5s ease-out both vb-fkhero-noodle }
+.vb-fkhero .c-rest:hover .r-n1 { animation-delay: .12s }
+.vb-fkhero .c-art .kn { fill: var(--fk-tan) }
+.vb-fkhero .c-rest:hover .r-n2 { animation-delay: .17s }
+.vb-fkhero .c-rest:hover .r-n3 { animation-delay: .22s }
+.vb-fkhero .c-rest:hover .r-n4 { animation-delay: .27s }
+.vb-fkhero .c-rest:hover .r-n5 { animation-delay: .32s }
+.vb-fkhero .c-art .r-bowl { transform-origin: 20.3px 84.4px; transform-box: view-box }
+.vb-fkhero .c-rest:hover .r-bowl { animation: .5s ease-out both vb-fkhero-squash; animation-delay: .12s }
+.vb-fkhero .c-art .kb { fill: var(--fk-phthalo) }
+.vb-fkhero .c-art .r-chop { transform-origin: 1px 3.5px; transform-box: view-box }
+.vb-fkhero .c-rest:hover .r-chop { animation: .75s ease-in-out both vb-fkhero-chop; animation-delay: .12s }
+.vb-fkhero .c-art .kc { fill: var(--fk-tango) }
+.vb-fkhero .c-menu-btn {
+  --shc: 20, 48, 32; --sha: .38; position: relative; z-index: 2; align-self: stretch; display: flex;
+  align-items: center; gap: 12px; margin-top: 0; padding: 15px 18px 15px 16px; font: 600 16px/1.2 var(--f-body);
+  white-space: nowrap; box-shadow: 0 8px 24px -8px rgba(var(--shc), var(--sha)); color: #fff;
+  background: var(--fk-phthalo);
+  transition: background-color .4s var(--ease), color .4s var(--ease), border-color .4s var(--ease), box-shadow .45s var(--ease), transform .4s var(--ease);
+}
+.vb-fkhero .c-menu-btn:hover {
+  --shc: 50, 112, 58; --sha: .4; box-shadow: 0 12px 30px -8px rgba(var(--shc), calc(var(--sha) * 1.3));
+  background: var(--fk-grass); transform: translateY(-1px);
+}
+.vb-fkhero .c-menu-btn:active { box-shadow: 0 4px 12px -6px rgba(var(--shc), var(--sha)); transform: translateY(0) }
+.vb-fkhero .c-ic {
+  flex: none; display: block; width: 22px; height: 22px; color: var(--fk-tan); transition: color .4s var(--ease);
+}
+.vb-fkhero .c-menu-btn>span { flex: 1 }
+.vb-fkhero .logos {
+  display: flex; align-items: center; height: var(--lgh); margin: 18px -22px 0; overflow: hidden;
+  -webkit-mask: linear-gradient(90deg, #0000, #000 22px, #000 calc(100% - 22px), #0000);
+  mask: linear-gradient(90deg, #0000, #000 22px, #000 calc(100% - 22px), #0000);
+  border-top: 1px solid var(--fk-line);
+}
+.vb-fkhero .logos-in {
+  display: flex; width: max-content; opacity: 0; animation: 46s linear infinite vb-fkhero-mq;
+  animation-play-state: paused; transition: opacity .5s ease;
+}
+.vb-fkhero .logos-in.lg-go { opacity: 1; animation-play-state: running }
+.vb-fkhero .c-rest:hover .logos-in { animation-play-state: running }
+.vb-fkhero .lg {
+  display: inline-flex; align-items: center; gap: 0; margin: 0 22px; font-size: 13.5px; white-space: nowrap;
+  color: var(--fk-phthalo);
+}
+.vb-fkhero .c-rest:hover img { opacity: 1 }
+.vb-fkhero .lg img {
+  display: block; width: auto; max-width: none; opacity: .85; filter: url("#vb-fkhero-fk-ink");
+  transition: opacity .25s;
+}
+@media (max-height:820px) and (min-width:761px) {
+  .vb-fkhero .c-art { min-height: 64px }
+}
+@media (max-width:1200px) {
+  .vb-fkhero .sub { font-size: 14px }
+}
+@media (min-width:761px) and (max-width:1200px) {
+  .vb-fkhero .sub { letter-spacing: -.005em }
+}
+@media (max-width:1024px) {
+  .vb-fkhero .big { font-size: 34px }
+}
+@media (min-width:761px) and (max-width:1023px) {
+  .vb-fkhero .c-rest { grid-column: 1; grid-row: 1/span 2 }
+}
+@media (max-width:760px) {
+  .vb-fkhero .txt { grid-area: txt; align-self: end; padding: 6px 0 14px }
+  .vb-fkhero .big { gap: 5px; font-size: 30px }
+  .vb-fkhero .big .ico { width: 20px; height: 20px; margin-top: 3px }
+  .vb-fkhero .sub { margin-top: 8px; line-height: 1.4 }
+  .vb-fkhero .sub br { display: none }
+  .vb-fkhero .c-art {
+    flex: none; grid-area: art; align-self: end; justify-content: flex-end; gap: 8px; width: 118px; height: 104px;
+    margin: 0 28px 0 0;
+  }
+  .vb-fkhero .c-menu-btn { grid-area: btn }
+  .vb-fkhero .logos { grid-area: logos }
+}
+@media (max-height:820px) {
+  .vb-fkhero .c-rest { --lgh: 56px; min-height: 190px }
+}
+@media (max-width:760px) {
+  .vb-fkhero .c-rest {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "txt art" "btn btn" "logos logos"; column-gap: 8px; min-height: 0;
+  }
+}
+@media (max-height:820px) {
+  .vb-fkhero .c-menu-btn { padding: 12px 16px 12px 14px; font-size: 15px }
+  .vb-fkhero .logos { margin-inline: -20px; margin-top: 14px }
+}
+@media (hover:none) {
+  .vb-fkhero .c-menu-btn:hover { transform: none }
+}
+@media (prefers-reduced-motion:reduce) {
+  .vb-fkhero .c-art g { animation: none !important }
+  .vb-fkhero .c-menu-btn:hover { transform: none }
+  .vb-fkhero .logos-in { animation-name: none }
+}
+
+/* Карточка «Ближайшие события» */
+.vb-fkhero .c-ev { color: var(--fk-ochre); background: var(--fk-grass) }
+.vb-fkhero .lbl {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 14px; font-weight: 600;
+  color: var(--fk-tan);
+}
+.vb-fkhero .c-ev ul { margin: 8px 0 0; padding: 0; list-style: none }
+.vb-fkhero .c-ev li+li { border-top: 0 }
+.vb-fkhero .c-ev .ld li { animation: vb-fkhero-in .45s ease both }
+.vb-fkhero .c-ev .sk+.sk { border-top: 1px solid rgba(248, 237, 217, .18) }
+.vb-fkhero .c-ev li>* {
+  appearance: none; position: relative; display: flex; gap: 14px; align-items: flex-start;
+  width: calc(100% + 2 * var(--cpx)); padding: 11px calc(var(--cpx) + 22px) 11px var(--cpx);
+  margin-inline: calc(-1 * var(--cpx)); cursor: pointer; text-align: left; background: 0 0; border: 0;
+  color: var(--fk-phthalo); transition: background-color .4s var(--ease);
+}
+.vb-fkhero .c-ev i { display: block; background: rgba(248, 237, 217, .16); animation: vb-fkhero-sk 1.3s ease-in-out infinite }
+.vb-fkhero .col button { color: var(--fk-ochre) }
+.vb-fkhero .col button:hover { background: rgba(13, 8, 2, .1) }
+.vb-fkhero .sk .sk-d { flex: none; width: 40px; height: 34px }
+.vb-fkhero .col .d { flex: none; width: 44px; font-size: 12px; line-height: 1.1; color: rgba(248, 237, 217, .8) }
+.vb-fkhero .sk-t { flex: 1; height: 13px; max-width: 72% }
+.vb-fkhero .c-ev b { display: block; margin-bottom: 3px; font: 700 22px/1 var(--f-head); color: var(--fk-ochre) }
+.vb-fkhero .col li+li>* { box-shadow: inset 0 1px 0 rgba(248, 237, 217, .22) }
+.vb-fkhero .c-ev .i { min-width: 0 }
+.vb-fkhero .col .t {
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  font: 600 14.5px/1.3 var(--f-body); text-wrap: pretty; color: var(--fk-ochre);
+}
+.vb-fkhero .c-ev :hover .t { text-decoration: underline; text-underline-offset: 3px }
+.vb-fkhero .c-ev button:hover .t { text-decoration: none }
+.vb-fkhero .col .m { display: block; margin-top: 4px; font-size: 12.5px; line-height: 1.3; color: rgba(248, 237, 217, .8) }
+.vb-fkhero .ev-go {
+  position: absolute; right: var(--cpx); top: 50%; width: 14px; height: 14px; margin-top: -7px; opacity: 0;
+  color: var(--fk-tan); transform: translateX(-6px);
+}
+.vb-fkhero button:focus-visible .ev-go, .vb-fkhero button:hover .ev-go { opacity: 1; transform: none }
+.vb-fkhero .c-ev .all { color: var(--fk-ochre) }
+.vb-fkhero .c-ev .all .ico { color: var(--fk-tan) }
+@media (min-width:761px) and (max-width:1023px) {
+  .vb-fkhero .c-ev { grid-column: 2; grid-row: 1 }
+}
+@media (max-height:820px) {
+  .vb-fkhero .c-ev li:nth-child(3) { display: none }
+}
+.vb-fkhero .c-ev li.sk { display: flex; gap: 14px; align-items: center; padding: 11px 0; box-shadow: none }
+@media (max-width:760px) {
+  .vb-fkhero .c-ev li:nth-child(3) { display: block }
+}
+@media (max-height:820px) {
+  .vb-fkhero .col button { padding: 9px calc(var(--cpx) + 22px) 9px var(--cpx) }
+}
+@media (prefers-reduced-motion:reduce) {
+  .vb-fkhero .c-ev .ld li, .vb-fkhero .c-ev i { animation: none }
+}
+
+/* Карточка с адресом и часами */
+.vb-fkhero .c-info {
+  display: flex; flex-direction: column; gap: 7px; font-size: 14.5px; line-height: 1.35; background: #fff;
+  color: var(--fk-muted);
+}
+.vb-fkhero .c-info span { text-wrap: pretty }
+.vb-fkhero .c-info b { font-weight: 600; color: var(--fk-phthalo) }
+.vb-fkhero .c-info .all { align-self: flex-start; margin-top: 6px; color: var(--fk-phthalo) }
+.vb-fkhero .c-hand {
+  --h-b: var(--fk-tan); --h-a: var(--fk-tango); --h-hand: var(--fk-phthalo); position: absolute; right: 22px;
+  bottom: 0; display: block; height: 104px; width: 45.5px; pointer-events: none; transform-origin: 50% 100%;
+  transition: transform .5s cubic-bezier(.3, 1.6, .5, 1);
+}
+.vb-fkhero .c-hand g { transform-box: fill-box }
+.vb-fkhero .hg-glass { transform-origin: 15.3px 37px }
+.vb-fkhero .c-info:hover .hg-glass { animation: .75s ease-in-out .1s both vb-fkhero-tilt }
+.vb-fkhero .c-hand .a { fill: var(--h-a) }
+.vb-fkhero .c-hand .b { fill: var(--h-b) }
+.vb-fkhero .hg-olive { transform-origin: 50% 100% }
+.vb-fkhero .c-info:hover .hg-olive { animation: .55s ease-out .28s both vb-fkhero-bob }
+.vb-fkhero .c-hand .h { fill: var(--h-hand) }
+.vb-fkhero .hg-p { transform-origin: 50% 50% }
+.vb-fkhero .c-info:hover .hg-p1 { animation: .55s ease-out both vb-fkhero-pop }
+.vb-fkhero .c-info:hover .hg-p2 { animation: .55s ease-out .14s both vb-fkhero-pop }
+@media (min-width:761px) and (max-width:1200px) {
+  .vb-fkhero .c-hand { display: none }
+}
+@media (min-width:761px) and (max-width:1023px) {
+  .vb-fkhero .c-info { grid-column: 2; grid-row: 2 }
+}
+@media (max-height:820px) {
+  .vb-fkhero .c-info { gap: 5px }
+  .vb-fkhero .c-hand { right: 20px; height: 94px; width: 41px }
+}
+@media (min-width:761px) and (max-width:1023px) {
+  .vb-fkhero .c-hand { right: 30px; display: block; height: 138px; width: 60.4px }
+}
+@media (max-width:760px) {
+  .vb-fkhero .c-hand { right: 40px; height: 106px; width: 46.4px }
+}
+@media (prefers-reduced-motion:reduce) {
+  .vb-fkhero .c-hand g { animation: none !important }
+}
+
+/* Карточки справа */
+.vb-fkhero .col { display: grid; gap: 12px; grid-template-rows: minmax(0, 1fr) auto auto; min-height: 0 }
+@media (min-width:761px) and (max-width:1023px) {
+  .vb-fkhero .col { grid-column: 1/-1; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto }
+}
+
+/* Анимации */
+@keyframes vb-fkhero-fill { to { transform: scaleX(1) } }
+@keyframes vb-fkhero-mq { to { transform: translateX(-50%) } }
+@keyframes vb-fkhero-kb { from { transform: scale(1.01) } to { transform: scale(1.06) } }
+@keyframes vb-fkhero-nudge { 0% { transform: translateX(0) } 30% { transform: translateX(5px) } 55% { transform: translateX(1px) } 78% { transform: translateX(3px) } 100% { transform: translateX(2px) } }
+@keyframes vb-fkhero-squash { 0%, 100% { transform: none } 30% { transform: scale(1.05, .92) } 58% { transform: scale(.98, 1.03) } }
+@keyframes vb-fkhero-noodle { 0% { transform: translateY(0) } 35% { transform: translateY(-7px) } 62% { transform: translateY(0) } 80% { transform: translateY(-2px) } 100% { transform: translateY(0) } }
+@keyframes vb-fkhero-chop { 0% { transform: translateY(0) } 30% { transform: translateY(-7px) rotate(-3deg) } 60% { transform: translateY(-6px) rotate(-2deg) } 100%, 88% { transform: translateY(0) } }
+@keyframes vb-fkhero-roll { 0% { transform: translateY(0) rotate(0) } 30% { transform: translateY(-12%) rotate(-6deg) } 60% { transform: translateY(0) rotate(3deg) } 100% { transform: none } }
+@keyframes vb-fkhero-pop { 0% { transform: scale(1) rotate(0) } 40% { transform: scale(1.45) rotate(90deg) } 70% { transform: scale(.9) rotate(90deg) } 100% { transform: scale(1) rotate(90deg) } }
+@keyframes vb-fkhero-tilt { 0%, 100% { transform: rotate(0) } 35% { transform: rotate(-8deg) } 65% { transform: rotate(3deg) } }
+@keyframes vb-fkhero-bob { 0%, 100% { transform: translateY(0) } 40% { transform: translateY(-55%) } 70% { transform: translateY(8%) } }
+@keyframes vb-fkhero-sk { 0%, 100% { opacity: 1 } 50% { opacity: .5 } }
+@keyframes vb-fkhero-in { from { opacity: 0 } to { opacity: 1 } }

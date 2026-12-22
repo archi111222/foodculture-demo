@@ -1,0 +1,65 @@
+/* Основа блока */
+.vb-fkvb {
+  --fk-ochre: #F8EDD9; --fk-tan: #F8B66A; --fk-phthalo: #143020;
+  --f-body: 'Montserrat', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --ease: cubic-bezier(.22, .61, .36, 1); color-scheme: light; overflow-x: clip;
+  -moz-osx-font-smoothing: grayscale; font: 400 16px/1.55 var(--f-body); -webkit-font-smoothing: antialiased;
+  background: var(--fk-ochre); color: var(--fk-phthalo);
+}
+.vb-fkvb * { box-sizing: border-box }
+.vb-fkvb button {
+  transition-property: color, background-color, border-color, box-shadow, opacity; transition-duration: .4s;
+  transition-timing-function: var(--ease);
+}
+.vb-fkvb .vb-data { display: none }
+@media (min-width:1921px) {
+  .vb-fkvb { background: #fff }
+}
+@media (prefers-reduced-motion:reduce) {
+  .vb-fkvb * { transition: none !important }
+}
+
+/* Кнопка «Смотреть видео» */
+html:has(#allrecords[data-tilda-mode="edit"]) .vb-fkvb .vb-play[hidden] { display: flex; opacity: .4 }
+.vb-fkvb .vb-play {
+  appearance: none; position: absolute; left: 50%; top: 50%; z-index: 2; display: flex; flex-direction: column;
+  align-items: center; gap: 14px; padding: 0; cursor: pointer; font: 600 16px/1 var(--f-body); border: 0;
+  background: 0 0; color: #fff; transform: translate(-50%, -50%);
+}
+.vb-fkvb .vb-play[hidden] { display: none }
+.vb-fkvb .vb-pi {
+  position: relative; display: flex; align-items: center; justify-content: center; width: 104px; height: 104px;
+  color: var(--fk-phthalo);
+  transition: transform .5s var(--ease), background-color .3s var(--ease), color .3s var(--ease);
+}
+.vb-fkvb .vb-play:hover .vb-pi { color: var(--fk-ochre) }
+.vb-fkvb .vb-pi .vb-fl {
+  position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; fill: var(--fk-tan);
+  transition: fill .3s var(--ease), transform .8s var(--ease);
+}
+.vb-fkvb .vb-play:hover .vb-fl { fill: var(--fk-phthalo); transform: rotate(45deg) }
+.vb-fkvb .vb-pi svg { width: 30px; height: 30px; margin-left: 4px }
+.vb-fkvb .vb-pi .vb-tr { position: relative; width: 32px; height: 32px; margin-left: 5px }
+
+/* Видеополоса */
+.vb-fkvb .vb {
+  position: relative; display: block; height: clamp(420px, calc(86*var(--vbvh, 1vh)), 960px); clip-path: inset(0);
+  background: #262624;
+}
+.vb-fkvb .vb::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: rgba(13, 8, 2, .18) }
+.vb-fkvb .vb-in {
+  position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 16px; padding: 24px; font-size: 13px; line-height: 1.45; text-align: center;
+  color: rgba(255, 255, 255, .55); background: #1d1a16;
+}
+.vb-fkvb .vb-in video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover }
+.vb-fkvb .fk-fr {
+  position: absolute; inset: -1px; z-index: 1; display: block; width: calc(100% + 2px); height: calc(100% + 2px);
+  pointer-events: none; overflow: visible;
+}
+@media (min-width:1921px) {
+  .vb-fkvb .vb { max-width: 1920px; margin-left: auto; margin-right: auto }
+}
+@media (max-width:640px) {
+  .vb-fkvb .vb { height: clamp(320px, calc(64*var(--vbvh, 1vh)), 560px) }
+}

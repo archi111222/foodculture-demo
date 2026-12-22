@@ -1,0 +1,313 @@
+/* Основа блока */
+.vb-fkfood {
+  --fk-ochre: #F8EDD9; --fk-tan: #F8B66A; --fk-tango: #E3663F; --fk-phthalo: #143020; --fk-grass: #32703A;
+  --fk-muted: #6B5F52; --fk-line: #E3D3B4; --fk-faint: #9A8E7E; --fk-ph: #EFE2C9;
+  --f-head: 'Montserrat', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --f-body: 'Montserrat', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; --head-h: 64px;
+  --ease: cubic-bezier(.22, .61, .36, 1); color-scheme: light; overflow-x: clip;
+  -moz-osx-font-smoothing: grayscale; font: 400 16px/1.55 var(--f-body); -webkit-font-smoothing: antialiased;
+  background: var(--fk-ochre); color: var(--fk-phthalo);
+}
+.vb-fkfood * { box-sizing: border-box }
+.vb-fkfood button {
+  font: inherit; color: inherit; transition-property: color, background-color, border-color, box-shadow, opacity;
+  transition-duration: .4s; transition-timing-function: var(--ease);
+}
+.vb-fkfood img { max-width: 100% }
+.vb-fkfood a {
+  transition-property: color, background-color, border-color, box-shadow, opacity; transition-duration: .4s;
+  transition-timing-function: var(--ease);
+}
+.vb-fkfood .fd .fd-in { max-width: 1680px; margin-inline: auto }
+.vb-fkfood .has-pv .fd-chev { color: var(--fk-tan) }
+.vb-fkfood .ico { flex: none; display: block; width: 16px; height: 16px }
+.vb-fkfood .fd-chev {
+  display: inline-block; width: .7em; height: .7em; margin-left: .24em; vertical-align: -.05em;
+  color: var(--fk-tango); transition: color .4s var(--ease);
+}
+@media (max-width:640px) {
+  .vb-fkfood { --head-h: 58px }
+}
+@media (prefers-reduced-motion:reduce) {
+  .vb-fkfood * { transition: none !important }
+}
+
+/* Заголовок и фильтр */
+.vb-fkfood .fd-top {
+  display: flex; gap: 24px 40px; flex-wrap: wrap; flex-direction: column; justify-content: center;
+  align-items: center; margin-bottom: clamp(40px, 3.6vw, 64px); text-align: center;
+}
+.vb-fkfood .fd-title { margin: 0; font: 700 clamp(40px, 5vw, 72px)/.95 var(--f-head); letter-spacing: -.03em; text-wrap: balance }
+.vb-fkfood .fd-filter { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center }
+.vb-fkfood .fd-filter button {
+  appearance: none; height: 44px; padding: 0 18px; cursor: pointer; font: 600 15px/1 var(--f-body);
+  white-space: nowrap; border: 1px solid var(--fk-line); background: #fff; color: var(--fk-phthalo);
+  transition: background-color .4s var(--ease), color .4s var(--ease), border-color .4s var(--ease), opacity .4s var(--ease);
+}
+.vb-fkfood .fd-filter button:hover { border-color: var(--fk-grass) }
+.vb-fkfood .fd-filter button[aria-pressed=true] { background: var(--fk-grass); border-color: var(--fk-grass); color: #fff }
+@media (min-width:761px) {
+  .vb-fkfood .fd-sent { display: none }
+}
+@media (max-width:760px) {
+  .vb-fkfood .fd-top { display: contents }
+  .vb-fkfood .fd-top>div:first-child { margin-bottom: 18px; text-align: left }
+  .vb-fkfood .fd-sent { display: block; height: 1px; margin-bottom: -1px }
+  .vb-fkfood .fd-filter {
+    position: sticky; top: var(--head-h); z-index: 6; flex-wrap: nowrap; justify-content: flex-start; width: auto;
+    margin: -8px -12px 14px; padding: 8px 12px 12px; overflow-x: auto; overflow-y: hidden; scrollbar-width: none;
+  }
+  .vb-fkfood .fd-filter::-webkit-scrollbar { display: none }
+  .vb-fkfood .fd-filter button { flex: none; transition: box-shadow .25s }
+  .vb-fkfood .fd-filter.stuck button { box-shadow: 0 4px 12px -4px rgba(20, 48, 32, .28) }
+}
+@media (max-width:640px) {
+  .vb-fkfood .fd-title { font-size: 36px }
+  .vb-fkfood .fd-filter { margin-top: -3px }
+}
+
+/* Плитка «Всё меню фудхолла» */
+.vb-fkfood .fd-menu-w {
+  --cw: calc((100cqw - (var(--cols) - 1) * var(--gx)) / var(--cols));
+  --pad: clamp(10px, calc(var(--cw) * .05), 18px); --q: clamp(24px, 2vw, 30px); --bpad: clamp(18px, 1.8vw, 28px);
+  position: relative; grid-column: span var(--sp, 1); align-self: start; min-width: 0;
+}
+.vb-fkfood .fd-menu {
+  display: flex; flex-direction: column; gap: 14px; min-width: 0; text-decoration: none; color: var(--fk-phthalo);
+}
+.vb-fkfood .fd-menu-sq {
+  --cw: calc((100cqw - (var(--cols) - 1) * var(--gx)) / var(--cols)); position: relative; display: flex;
+  flex-direction: column; justify-content: flex-end;
+  height: calc((100cqw - (var(--cols) - 1) * var(--gx))/ var(--cols)); padding: clamp(18px, 1.8vw, 28px);
+  overflow: hidden; isolation: isolate; color: var(--fk-ochre); background: var(--fk-grass);
+  transition: background-color .4s var(--ease), transform .4s var(--ease), box-shadow .4s var(--ease);
+}
+.vb-fkfood .fd-menu-sq::before {
+  content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom left, #000 0%, rgba(0, 0, 0, .85) 26%, transparent 72%), url("https://static.tildacdn.com/tila6565-3239-4339-a164-313734303330/pattern-tan.svg");
+  mask-image: linear-gradient(to bottom left, #000 0%, rgba(0, 0, 0, .85) 26%, transparent 72%), url("https://static.tildacdn.com/tila6565-3239-4339-a164-313734303330/pattern-tan.svg");
+  -webkit-mask-size: 100% 100%, 300px auto; mask-size: 100% 100%, 300px auto;
+  -webkit-mask-repeat: no-repeat, repeat; mask-repeat: no-repeat, repeat;
+  -webkit-mask-position: 0 0, right -24px top -18px; mask-position: 0 0, right -24px top -18px;
+  -webkit-mask-composite: source-in; mask-composite: intersect; background-color: #468a50;
+  transition: background-color .6s var(--ease);
+}
+.vb-fkfood .fd-menu:not(.bar) .fd-menu-sq { padding: var(--pad) }
+.vb-fkfood .fd-menu.bar .fd-menu-sq {
+  flex-direction: row; align-items: center; gap: 24px; justify-content: flex-start; height: auto;
+  min-height: 112px; padding: var(--bpad);
+}
+.vb-fkfood .fd-menu-w:hover .fd-menu-sq {
+  background: var(--fk-phthalo); box-shadow: 0 14px 30px -12px rgba(13, 8, 2, .45); transform: translateY(-2px);
+}
+.vb-fkfood .fd-menu.bar .fd-menu-sq::before { -webkit-mask-size: 100% 100%, 220px auto; mask-size: 100% 100%, 220px auto }
+.vb-fkfood .fd-menu-w:hover .fd-menu-sq::before { background-color: #24503a }
+.vb-fkfood .fd-menu-sq>* { position: relative; z-index: 1 }
+.vb-fkfood .fd-qsq { position: absolute; right: var(--pad); top: var(--pad); display: block; width: var(--q); height: var(--q) }
+.vb-fkfood .fd-menu.bar .fd-qsq { position: static; order: 2; flex: none; align-self: center }
+.vb-fkfood .fd-qr { display: block; width: 100%; height: 100%; color: var(--fk-ochre); transition: color .6s var(--ease) }
+.vb-fkfood .fd-menu-w:hover .fd-qr { color: var(--fk-tan) }
+.vb-fkfood .fd-menu-t { display: flex; flex-direction: column; gap: 10px }
+.vb-fkfood .fd-menu.bar .fd-menu-t {
+  flex-direction: row; align-items: baseline; flex-wrap: wrap; gap: 8px 28px; flex: 1; min-width: 0;
+  padding-right: 150px;
+}
+.vb-fkfood .fd-menu-sq b {
+  font: 700 clamp(22px, 2vw, 32px)/1.08 var(--f-head); letter-spacing: -.02em; text-wrap: balance;
+  transition: color .6s var(--ease);
+}
+.vb-fkfood .fd-menu-w:hover b { color: var(--fk-tan) }
+.vb-fkfood .fd-menu-t .nw { white-space: nowrap }
+.vb-fkfood .fd-menu-w:hover .fd-chev { animation: .6s ease-out forwards vb-fkfood-nudge }
+.vb-fkfood .fd-menu-sq .ico { align-self: auto; color: var(--fk-tan); transition: transform .2s }
+.vb-fkfood .fd-menu:hover .ico { transform: translate(2px, -2px) }
+.vb-fkfood .fd-menu.bar .ico { order: 2; align-self: center }
+.vb-fkfood .fd-menu small {
+  max-width: 44ch; font-size: 13.5px; line-height: 1.35; color: rgba(248, 237, 217, .82);
+  transition: color .6s var(--ease);
+}
+.vb-fkfood .fd-menu-w:hover small { color: rgba(248, 237, 217, .92) }
+.vb-fkfood .fd-rl {
+  appearance: none; position: absolute; z-index: 2; left: var(--pad); top: calc(var(--pad) + (var(--q) - 20px)/ 2);
+  padding: 0 0 2px; cursor: pointer; font: 600 13.5px/1.3 var(--f-body); border: 0;
+  border-bottom: 1px solid rgba(248, 237, 217, .4); background: 0 0; color: rgba(248, 237, 217, .78);
+}
+.vb-fkfood .fd-rl::after { content: ""; position: absolute; inset: -12px -10px }
+.vb-fkfood .fd-rl:hover { color: var(--fk-tan); border-bottom-color: var(--fk-tan) }
+.vb-fkfood .fd-menu-w.bar .fd-rl { left: auto; right: calc(var(--bpad) + var(--q) + 28px); top: 50%; transform: translateY(-50%) }
+@media (min-width:1280px) and (hover:hover) {
+  .vb-fkfood .fd-menu-w.bar { margin-bottom: 36px }
+}
+@media (max-width:640px) {
+  .vb-fkfood .fd-menu.bar .fd-menu-sq {
+    flex-direction: column; align-items: stretch; justify-content: flex-end; gap: 0; min-height: 150px;
+    padding: var(--pad);
+  }
+  .vb-fkfood .fd-menu.bar .fd-qsq { position: absolute }
+  .vb-fkfood .fd-menu.bar .fd-menu-t { flex: none; flex-direction: column; align-items: flex-start; gap: 6px; padding-right: 0 }
+  .vb-fkfood .fd-menu.bar b { font-size: 22px }
+  .vb-fkfood .fd-menu small { font-size: 13px }
+  .vb-fkfood .fd-menu:not(.bar) small { display: none }
+  .vb-fkfood .fd-rl { font-size: 12.5px }
+  .vb-fkfood .fd-menu-w.bar .fd-rl {
+    right: auto; left: var(--pad); top: calc(var(--pad) + (var(--q) - 20px)/ 2); transform: none;
+  }
+  .vb-fkfood .fd-menu-w:not(.bar) .rl-x { display: none }
+}
+@media (hover:none) {
+  .vb-fkfood .fd-menu-w:hover .fd-menu-sq { box-shadow: none; transform: none }
+}
+
+/* Карточка ресторана */
+.vb-fkfood .fd-c { position: relative; container-type: inline-size; min-width: 0 }
+.vb-fkfood .fd-c[hidden] { display: none }
+.vb-fkfood .fd-grid.fd-in>.fd-c { animation: vb-fkfood-in .45s ease both }
+.vb-fkfood .fd-open {
+  appearance: none; display: flex; flex-direction: column; gap: 14px; width: 100%; padding: 0; margin: 0;
+  cursor: pointer; text-align: left; border: 0; background: 0 0; color: var(--fk-phthalo);
+}
+.vb-fkfood .fd-im {
+  position: relative; display: block; width: 100%; aspect-ratio: 1; font-size: 12.5px; line-height: 1.35; text-align: center;
+  background: var(--fk-ph); color: var(--fk-muted); transition: background .35s var(--ease);
+}
+.vb-fkfood .fd-im.has-pv { overflow: hidden; background: var(--fk-phthalo) }
+.vb-fkfood .fd-open:hover .fd-im { background: var(--fk-line) }
+.vb-fkfood .fd-im.has-pv::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(130% 80% at 0 100%, rgba(13, 8, 2, .7) 0, rgba(13, 8, 2, 0) 72%), linear-gradient(0deg, rgba(13, 8, 2, .62) 0, rgba(13, 8, 2, .26) 28%, rgba(13, 8, 2, 0) 52%);
+}
+.vb-fkfood .fd-pv {
+  position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; opacity: 1;
+  transition: opacity .4s ease;
+}
+.vb-fkfood .fd-open:hover .fd-pv { transform: scale(1.04) }
+.vb-fkfood .fd-lgw { display: none }
+.vb-fkfood .fd-lg {
+  --in: clamp(12px, 5cqw, 18px);
+  --ls: calc(clamp(15px, 6.6cqw, 22px) * 1.15 + 4px + clamp(12.5px, 4.4cqw, 14.5px) * 1.35); position: absolute;
+  left: clamp(10px, 5cqw, 18px); top: clamp(10px, 5cqw, 18px); flex: none; display: flex; align-items: center;
+  justify-content: center; width: clamp(44px, 22cqw, 76px); height: clamp(44px, 22cqw, 76px);
+  font: 600 clamp(8px, 3cqw, 10.5px)/1 var(--f-body); letter-spacing: .08em; text-transform: uppercase;
+  background: #fff; color: var(--fk-faint);
+}
+.vb-fkfood .fd-tx .fd-lg {
+  top: auto; left: auto; right: calc(-1 * (var(--ls) + 10px)); bottom: 0; width: var(--ls); height: var(--ls);
+  font-size: 7px; letter-spacing: .04em;
+}
+.vb-fkfood .has-img { z-index: 1; overflow: hidden }
+.vb-fkfood .fd-lg img { display: block; width: 100%; height: 100%; object-fit: cover }
+.vb-fkfood .fd-tx {
+  --in: clamp(12px, 5cqw, 18px);
+  --ls: calc(clamp(15px, 6.6cqw, 22px) * 1.15 + 4px + clamp(12.5px, 4.4cqw, 14.5px) * 1.35); position: absolute;
+  left: clamp(12px, 5cqw, 18px); bottom: clamp(12px, 5cqw, 18px); right: calc(var(--in) + var(--ls) + 10px);
+  display: flex; flex-direction: column; gap: 4px; min-width: 0; text-align: left;
+}
+.vb-fkfood .has-pv .fd-tx { z-index: 1 }
+.vb-fkfood .fd-n {
+  font: 700 clamp(15px, 6.6cqw, 22px)/1.15 var(--f-head); letter-spacing: -.01em; text-wrap: balance;
+  color: var(--fk-phthalo);
+}
+.vb-fkfood .has-pv .fd-n { color: #fff }
+.vb-fkfood .fd-n .nw { white-space: nowrap }
+.vb-fkfood .fd-open:hover .fd-chev { animation: .6s ease-out forwards vb-fkfood-nudge }
+.vb-fkfood .fd-k {
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.35;
+  font-size: clamp(12.5px, 4.4cqw, 14.5px); color: var(--fk-muted);
+}
+.vb-fkfood .has-pv .fd-k { color: rgba(255, 255, 255, .82) }
+.vb-fkfood .fd-lnk {
+  appearance: none; display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; padding: 2px 0 4px;
+  cursor: pointer; font: 600 14px/1.2 var(--f-body); border: 0; border-bottom: 1px solid currentcolor; opacity: 0;
+  background: 0 0; color: var(--fk-phthalo); transition: opacity .15s;
+}
+.vb-fkfood .fd-lnk:focus-visible, .vb-fkfood .fd-c:hover .fd-lnk { opacity: 1 }
+.vb-fkfood .fd-lnk .ico { width: 14px; height: 14px }
+@media (max-width:760px) {
+  .vb-fkfood .fd-im.has-pv::after {
+    background: radial-gradient(130% 85% at 0 100%, rgba(13, 8, 2, .8) 0, rgba(13, 8, 2, 0) 74%), linear-gradient(0deg, rgba(13, 8, 2, .72) 0, rgba(13, 8, 2, .34) 30%, rgba(13, 8, 2, 0) 56%);
+  }
+}
+@media (max-width:640px) {
+  .vb-fkfood .fd-open { gap: 10px }
+  .vb-fkfood .fd-lgw { position: absolute; left: 10px; top: 10px; z-index: 2; display: block; line-height: 0 }
+  .vb-fkfood .fd-tx .fd-lg { position: static; display: none; width: 30px; height: 30px; margin-bottom: 4px }
+  .vb-fkfood .fd-lgw .fd-lg {
+    position: static; width: 32px; height: 32px; font-size: 6.5px; box-shadow: 0 2px 8px -3px rgba(13, 8, 2, .35);
+  }
+  .vb-fkfood .fd-tx { right: var(--in) }
+}
+@media (hover:none) {
+  .vb-fkfood .fd-lnk { display: none }
+}
+@media (prefers-reduced-motion:reduce) {
+  .vb-fkfood .fd-grid.fd-in>.fd-c { animation: none }
+}
+
+/* Заготовки карточек, пока грузятся данные */
+.vb-fkfood .fd-sk { display: flex; flex-direction: column; gap: 10px }
+.vb-fkfood .fd-sk i {
+  display: block; aspect-ratio: 1; background: var(--fk-ph); animation: vb-fkfood-sk 1.3s ease-in-out infinite;
+}
+.vb-fkfood .fd-sk b {
+  display: block; height: 13px; width: 70%; background: var(--fk-ph);
+  animation: vb-fkfood-sk 1.3s ease-in-out infinite;
+}
+.vb-fkfood .fd-sk .s { height: 10px; width: 45% }
+@media (max-width:640px) {
+  .vb-fkfood .fd-sk:nth-child(n+7) { display: none }
+}
+@media (prefers-reduced-motion:reduce) {
+  .vb-fkfood .fd-sk i, .vb-fkfood .fd-sk b { animation: none }
+}
+
+/* Сетка */
+.vb-fkfood .fd-grid {
+  --cols: 5; --gx: 12px; display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  gap: 36px var(--gx); container-type: inline-size; row-gap: 14px;
+  transition: opacity .28s var(--ease), transform .28s var(--ease);
+}
+.vb-fkfood .fd-grid.fd-sw { opacity: 0; transform: translateY(8px); transition-duration: .17s }
+@media (max-width:1359px) {
+  .vb-fkfood .fd-grid { --cols: 4 }
+}
+@media (max-width:860px) {
+  .vb-fkfood .fd-grid { --cols: 3 }
+}
+@media (max-width:640px) {
+  .vb-fkfood .fd-grid { --cols: 2; --gx: 10px }
+}
+@media (hover:none) {
+  .vb-fkfood .fd-grid { row-gap: 10px }
+}
+@media (prefers-reduced-motion:reduce) {
+  .vb-fkfood .fd-grid.fd-sw { transform: none }
+}
+
+/* Секция и рамка */
+.vb-fkfood .fd {
+  --pb: clamp(64px, 6.25vw, 120px); position: relative; padding-inline: 12px; margin-inline: auto;
+  padding-top: var(--pb); padding-bottom: calc(var(--pb) - 36px); background: #fff;
+}
+.vb-fkfood .fk-fr {
+  position: absolute; inset: -1px; z-index: 1; display: block; width: calc(100% + 2px); height: calc(100% + 2px);
+  pointer-events: none; overflow: visible; clip-path: inset(1px);
+}
+@media (min-width:761px) {
+  .vb-fkfood .fd {
+    background: radial-gradient(circle at 0 0, transparent var(--fr-r, 0), #fff calc(var(--fr-r, 0px) + .6px)) 0 0/var(--fr-r, 0) var(--fr-r, 0) no-repeat, radial-gradient(circle at 100% 0, transparent var(--fr-r, 0), #fff calc(var(--fr-r, 0px) + .6px)) 100% 0/var(--fr-r, 0) var(--fr-r, 0) no-repeat, linear-gradient(#fff, #fff) calc(var(--fr-r, 0px) - 1px) 0/calc(100% - 2 * var(--fr-r, 0px) + 2px) calc(var(--fr-r, 0px) + 1px) no-repeat, linear-gradient(#fff, #fff) 0 calc(var(--fr-r, 0px) - 1px)/100% calc(100% - var(--fr-r, 0px) + 1px) no-repeat;
+  }
+}
+@media (max-width:760px) {
+  .vb-fkfood .fk-cut { display: none }
+}
+@media (hover:none) {
+  .vb-fkfood .fd { padding-bottom: var(--pb) }
+}
+@media (min-width:761px) and (max-width:1279px) {
+  .vb-fkfood .fd { padding-bottom: calc(var(--fr-r, 48px) + 40px) }
+}
+
+/* Анимации */
+@keyframes vb-fkfood-nudge { 0% { transform: translateX(0) } 30% { transform: translateX(5px) } 55% { transform: translateX(1px) } 78% { transform: translateX(3px) } 100% { transform: translateX(2px) } }
+@keyframes vb-fkfood-sk { 0%, 100% { opacity: 1 } 50% { opacity: .5 } }
+@keyframes vb-fkfood-in { from { opacity: 0 } to { opacity: 1 } }
