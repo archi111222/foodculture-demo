@@ -1,8 +1,7 @@
 <div id="vb-fkck" class="vb-fkck" data-ym="103179314" data-section-name="Уведомление о cookie" data-vibeblock-unique-section="yes">
-<div class="ck" id="ck" hidden role="dialog" aria-modal="false" aria-labelledby="ck-t">
-    <p class="ck-t" id="ck-t">Мы используем файлы cookie</p>
-    <p class="ck-p">Необходимые нужны для работы сайта. Аналитические (Яндекс Метрика) помогают нам делать сайт удобнее — включим их, только если вы разрешите. Подробнее — в <a href="/cookies" target="_blank" rel="noopener">политике cookie</a></p>
-    <p class="ck-p">Нажимая «Принять», вы также принимаете <a href="/terms" target="_blank" rel="noopener">пользовательское соглашение</a> и подтверждаете, что ознакомились с <a href="/privacy_policy" target="_blank" rel="noopener">политикой обработки персональных данных</a></p>
+<div class="ck" id="ck" hidden role="dialog" aria-modal="false" aria-label="Уведомление о cookie">
+    <p class="ck-p">Мы используем небольшие текстовые файлы (cookies) для улучшения качества работы сайта и&nbsp;анализа посещаемости.</p>
+    <p class="ck-p">Нажимая «Принять», вы соглашаетесь на&nbsp;сбор и&nbsp;обработку ваших персональных данных и&nbsp;подтверждаете, что ознакомились и&nbsp;согласились с&nbsp;<a href="/privacy_policy" target="_blank" rel="noopener">Политикой в&nbsp;отношении обработки персональных данных</a> и&nbsp;<a href="/cookies" target="_blank" rel="noopener">Политикой о&nbsp;файлах cookies</a></p>
     <div class="ck-b"><button type="button" class="ck-ok" data-ck="1">Принять</button><button type="button" class="ck-no" data-ck="0">Отказаться</button></div>
   </div>
 </div>
@@ -42,7 +41,6 @@
 .vb-fkck .ck[hidden] { display: none }
 .vb-fkck.ck-ed .ck { position: static; max-width: 520px; margin: 0 auto; opacity: 1; transform: none }
 .vb-fkck .ck.on { opacity: 1; transform: none }
-.vb-fkck .ck-t { font: 700 16px/1.2 var(--f-head); text-transform: uppercase; letter-spacing: -.01em }
 .vb-fkck .ck-p { font: 400 13.5px/1.45 var(--f-body) }
 .vb-fkck .ck-b { display: flex; gap: 8px }
 .vb-fkck .ck-b button {
@@ -139,7 +137,7 @@
   if (FK.framed) { root.classList.add('ck-ed'); box.hidden = false; return; }      // в редакторе плашка стоит на месте, чтобы править текст
 
   // номер счётчика Яндекс Метрики — в атрибуте data-ym этого блока; пусто — ничего не грузится
-  var YM = (root.getAttribute('data-ym') || '').replace(/\D/g, ''), KEY = 'fk-consent', VER = 2, loaded = false;      // VER меняем, когда меняется текст согласия: плашка покажется всем заново
+  var YM = (root.getAttribute('data-ym') || '').replace(/\D/g, ''), KEY = 'fk-consent', VER = 3, loaded = false;      // VER меняем, когда меняется текст согласия: плашка покажется всем заново
   function read() { try { var v = JSON.parse(localStorage.getItem(KEY)); return v && v.v === VER ? v : null; } catch (e) { return null; } }
   function write(yes) { try { localStorage.setItem(KEY, JSON.stringify({ v: VER, analytics: yes, t: new Date().toISOString() })); } catch (e) {} }
   function counter() {

@@ -33,7 +33,6 @@
 .vb-fkck .ck[hidden] { display: none }
 .vb-fkck.ck-ed .ck { position: static; max-width: 520px; margin: 0 auto; opacity: 1; transform: none }
 .vb-fkck .ck.on { opacity: 1; transform: none }
-.vb-fkck .ck-t { font: 700 16px/1.2 var(--f-head); text-transform: uppercase; letter-spacing: -.01em }
 .vb-fkck .ck-p { font: 400 13.5px/1.45 var(--f-body) }
 .vb-fkck .ck-b { display: flex; gap: 8px }
 .vb-fkck .ck-b button {
