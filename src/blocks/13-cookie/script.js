@@ -6,9 +6,9 @@
   if (FK.framed) { root.classList.add('ck-ed'); box.hidden = false; return; }      // в редакторе плашка стоит на месте, чтобы править текст
 
   // номер счётчика Яндекс Метрики — в атрибуте data-ym этого блока; пусто — ничего не грузится
-  var YM = (root.getAttribute('data-ym') || '').replace(/\D/g, ''), KEY = 'fk-consent', loaded = false;
-  function read() { try { var v = JSON.parse(localStorage.getItem(KEY)); return v && v.v === 1 ? v : null; } catch (e) { return null; } }
-  function write(yes) { try { localStorage.setItem(KEY, JSON.stringify({ v: 1, analytics: yes, t: new Date().toISOString() })); } catch (e) {} }
+  var YM = (root.getAttribute('data-ym') || '').replace(/\D/g, ''), KEY = 'fk-consent', VER = 2, loaded = false;      // VER меняем, когда меняется текст согласия: плашка покажется всем заново
+  function read() { try { var v = JSON.parse(localStorage.getItem(KEY)); return v && v.v === VER ? v : null; } catch (e) { return null; } }
+  function write(yes) { try { localStorage.setItem(KEY, JSON.stringify({ v: VER, analytics: yes, t: new Date().toISOString() })); } catch (e) {} }
   function counter() {
     if (loaded || !YM) return;
     loaded = true;
