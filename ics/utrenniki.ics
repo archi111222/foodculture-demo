@@ -1,0 +1,49 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//FOODCULTURE//Events//RU
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:utrennik-2027-01-02@foodculture.rest
+DTSTAMP:20261225T180000Z
+DTSTART:20270102T110000Z
+DTEND:20270102T130000Z
+SUMMARY:Детский утренник «Эльфийский мешок»
+LOCATION:ФУДКУЛЬТУРА\, ТРК «ПИК»\, 4 этаж\, ул. Е
+ фимова\, 2\, Санкт-Петербург
+DESCRIPTION:Символ года\, новогодний обвес\, по
+ иск мешка с игрушками\, аквагрим и игра с 
+ аниматорами.\nВход свободный.\nhttps://foodculture
+ .rest/utrenniki
+URL:https://foodculture.rest/utrenniki
+GEO:59.926408;30.320706
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:Детский утренник «Эльфийский мешо
+ к»
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:utrennik-2027-01-03@foodculture.rest
+DTSTAMP:20261225T180000Z
+DTSTART:20270103T110000Z
+DTEND:20270103T130000Z
+SUMMARY:Детский утренник «Сладкая вечеринка
+ »
+LOCATION:ФУДКУЛЬТУРА\, ТРК «ПИК»\, 4 этаж\, ул. Е
+ фимова\, 2\, Санкт-Петербург
+DESCRIPTION:Мастер-классы\, конфетные эстафеты
+  и танцы\, аквагрим и сладкий сюрприз в фи
+ нале.\nВход свободный.\nhttps://foodculture.rest/utrennik
+ i
+URL:https://foodculture.rest/utrenniki
+GEO:59.926408;30.320706
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:Детский утренник «Сладкая вечерин
+ ка»
+END:VALARM
+END:VEVENT
+END:VCALENDAR
